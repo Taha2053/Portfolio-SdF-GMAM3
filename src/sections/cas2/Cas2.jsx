@@ -43,7 +43,7 @@ function Etude() {
           <div className="grille g2">
             <div>
               <div className="libelle">Le dépôt GitHub</div>
-              <p style={{ marginTop: 0 }}><a href={depot} target="_blank" rel="noopener noreferrer">Comparative_Study_of_Bearing_Failure_Prognostic_Methods</a> regroupe tout le projet : une chaîne Python en quatre sprints, 25 figures, 37 tests automatiques, un tableau de bord Streamlit de 8 pages avec sa version hors ligne, et le rapport.</p>
+              <p style={{ marginTop: 0 }}><a href={depot} target="_blank" rel="noopener noreferrer" style={{ overflowWrap: 'anywhere' }}>Comparative_Study_of_Bearing_Failure_Prognostic_Methods</a> regroupe tout le projet : une chaîne Python en quatre sprints, 25 figures, 37 tests automatiques, un tableau de bord Streamlit de 8 pages avec sa version hors ligne, et le rapport.</p>
               <div className="libelle">Contexte</div>
               <p style={{ marginTop: 0 }}>Les roulements sont partout : moteurs, pompes, réducteurs. Quand l'un casse, la machine s'arrête sans prévenir. Le banc PRONOSTIA de l'institut FEMTO-ST a usé 17 roulements réels jusqu'à la casse sous trois conditions de charge et de vitesse.</p>
             </div>
