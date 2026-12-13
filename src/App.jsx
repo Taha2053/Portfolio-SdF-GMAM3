@@ -16,6 +16,14 @@ const surPageComposants = () => window.location.hash === '#composants'
 // MotionConfig coupe les animations si l'utilisateur a choisi de les réduire.
 export default function App() {
   const [composants, setComposants] = useState(surPageComposants)
+
+  // Ouverture directe d'un lien vers une section (ex. …/#cas1) : le navigateur cherche l'ancre
+  // avant que les sections soient affichées, on la rejoint donc une fois la page prête.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id && id !== 'composants') requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
+  }, [])
+
   useEffect(() => {
     const changer = () => {
       const avant = composants

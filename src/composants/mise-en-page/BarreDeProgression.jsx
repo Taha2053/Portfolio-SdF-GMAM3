@@ -1,17 +1,13 @@
-import { useEffect, useState } from 'react'
+import { motion, useScroll } from 'motion/react'
 
-// Fine barre sous la navigation, qui avance avec le défilement de la page
+// Fine barre de lecture en dégradé, sous la navigation : elle avance avec le défilement
 export function BarreDeProgression() {
-  const [prog, setProg] = useState(0)
-  useEffect(() => {
-    const maj = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      setProg(max > 0 ? (window.scrollY / max) * 100 : 0)
-    }
-    maj()
-    window.addEventListener('scroll', maj, { passive: true })
-    window.addEventListener('resize', maj)
-    return () => { window.removeEventListener('scroll', maj); window.removeEventListener('resize', maj) }
-  }, [])
-  return <div className="progression" style={{ width: `${prog}%` }} />
+  const { scrollYProgress } = useScroll()
+  return (
+    <motion.div
+      className="absolute inset-x-0 bottom-0 h-[3px] origin-left fond-degrade"
+      style={{ scaleX: scrollYProgress }}
+      aria-hidden="true"
+    />
+  )
 }

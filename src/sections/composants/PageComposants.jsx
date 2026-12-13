@@ -10,6 +10,7 @@ import { Badge } from '../../composants/ui/Badge.jsx'
 import { Onglets } from '../../composants/ui/Onglets.jsx'
 import { Frise } from '../../composants/ui/Frise.jsx'
 import { TitreSection } from '../../composants/ui/TitreSection.jsx'
+import { Logo } from '../../composants/ui/Logo.jsx'
 import { ETAPES_DEMARCHE } from '../../contenu/demarche.js'
 import CAS1 from '../../donnees/cas1.json'
 import CAS2 from '../../donnees/cas2.json'
@@ -125,6 +126,15 @@ export default function PageComposants() {
               <Badge ton="surveillance">Surveillance</Badge>
               <Badge ton="critique">Critique</Badge>
               <Badge ton="neutre">Neutre</Badge>
+            </div>
+          </Bloc>
+
+          <Bloc nom="Logo" description="Monogramme « SdF » dans un carré arrondi en dégradé bleu, dessiné en SVG.">
+            <div className="flex flex-wrap items-end gap-6">
+              <Logo taille={34} />
+              <Logo taille={56} />
+              <Logo taille={88} />
+              <span className="flex items-center gap-2.5 text-[19px] font-bold text-nuit"><Logo taille={34} />Portfolio <span className="text-roi">SdF</span> · GMAM 3</span>
             </div>
           </Bloc>
 

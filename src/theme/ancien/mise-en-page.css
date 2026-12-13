@@ -1,16 +1,4 @@
-/* Mise en page : navigation, en-tête, sections, grilles, pied de page et adaptation aux écrans */
-/* Navigation */
-.nav { position: fixed; inset: 0 0 auto 0; height: var(--nav); z-index: 50; background: rgba(255,255,255,.94);
-  backdrop-filter: blur(8px); border-bottom: 1px solid var(--ligne); }
-.nav .int { max-width: 1180px; margin: 0 auto; height: 100%; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.marque { font-weight: bold; color: var(--encre); text-decoration: none; font-size: 19px; white-space: nowrap; }
-.marque span { color: var(--accent); }
-.liens { display: flex; gap: 4px; }
-.liens a { text-decoration: none; color: var(--doux); padding: 8px 14px; border-radius: 999px; white-space: nowrap; font-size: 17px; }
-.liens a:hover { color: var(--encre); background: var(--fond); }
-.liens a.actif { color: var(--accent); background: var(--accent-clair); }
-.liens .court { display: none; }
-.progression { position: absolute; left: 0; bottom: -1px; height: 3px; background: var(--accent); transition: width .1s linear; }
+/* Mise en page : conteneur, en-tête, sections, grilles, pied de page et adaptation aux écrans */
 
 main { max-width: 1180px; margin: 0 auto; padding: calc(var(--nav) + 40px) 24px 40px; }
 
@@ -57,11 +45,6 @@ footer { border-top: 1px solid var(--ligne); color: var(--doux); font-size: 16px
 }
 @media (max-width: 640px) {
   body { font-size: 17px; }
-  :root { --nav: 96px; }
-  .nav .int { flex-direction: column; justify-content: center; align-items: flex-start; gap: 6px; padding: 8px 16px; }
-  .liens .long { display: none; }
-  .liens .court { display: inline; }
-  .liens a { padding: 6px 12px; font-size: 16px; }
   main { padding-left: 16px; padding-right: 16px; }
   .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); }
 }
