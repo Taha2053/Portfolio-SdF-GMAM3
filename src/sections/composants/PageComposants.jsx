@@ -30,6 +30,8 @@ import { Pastille } from '../../composants/ui/Pastille.jsx'
 import { CarteRessource } from '../../composants/ui/CarteRessource.jsx'
 import { EtatVide } from '../../composants/ui/EtatVide.jsx'
 import { RESSOURCES } from '../../contenu/ressources.js'
+import { CarteVideo } from '../../composants/ui/CarteVideo.jsx'
+import { FenetreModale } from '../../composants/ui/FenetreModale.jsx'
 
 // Page cachée « #composants » : vitrine de chaque composant de base, avec des valeurs
 // tirées des deux études de cas. Elle ne fait pas partie du portfolio.
@@ -226,6 +228,10 @@ export default function PageComposants() {
             <EtatVide titre="Aucune ressource ne correspond" texte="Exemple de message quand la recherche ne donne rien." action="Effacer les filtres" onAction={() => {}} />
           </Bloc>
 
+          <Bloc nom="CarteVideo et FenetreModale" description="Grande carte de vidéo (miniature YouTube ou dégradé de secours, durée, bouton lecture qui grossit au survol) ; un clic ouvre une fenêtre modale fermée par Échap, un clic à l'extérieur ou le bouton, le focus revenant sur la carte.">
+            <VideoDemo />
+          </Bloc>
+
           <Bloc nom="Onglets" description="L'indicateur glisse d'un onglet à l'autre. Au clavier : flèches gauche et droite.">
             <Onglets label="Démonstration des onglets" onglets={ONGLETS} actif={onglet} onChange={setOnglet} />
             <p className="mt-4 text-doux">Onglet actif : <b className="text-nuit">{ONGLETS.find(([c]) => c === onglet)[1]}</b></p>
@@ -272,6 +278,22 @@ function RechercheDemo() {
           <Pastille key={k} icone={Icone} nombre={n} actif={actifs.has(k)} onClick={() => basculer(k)}>{nom}</Pastille>
         ))}
       </div>
+    </div>
+  )
+}
+
+// Démonstration de CarteVideo et FenetreModale (la seconde carte montre le dégradé de secours)
+function VideoDemo() {
+  const [ouverte, setOuverte] = useState(false)
+  const video = RESSOURCES.find((r) => r.ty === 'video')
+  return (
+    <div className="grid gap-5 md:grid-cols-2">
+      <CarteVideo id={video.id} titre={video.titre} description={video.d} duree={video.duree} niveau={video.niveau} onClick={() => setOuverte(true)} />
+      <CarteVideo id="miniature-absente" titre="Miniature indisponible" description="Si la miniature ne charge pas, la carte garde un fond en dégradé bleu." onClick={() => setOuverte(true)} />
+      <FenetreModale ouverte={ouverte} onFermer={() => setOuverte(false)} titre="Fenêtre modale de démonstration"
+        pied={<><span className="text-[15px] text-doux">Échap, clic à l'extérieur ou bouton pour fermer</span><Bouton variante="secondaire" onClick={() => setOuverte(false)}>Fermer</Bouton></>}>
+        <p className="m-0 p-6 text-[17px] leading-relaxed text-texte">Dans la section Ressources, cette fenêtre affiche la vidéo YouTube (youtube-nocookie) en lecture automatique.</p>
+      </FenetreModale>
     </div>
   )
 }

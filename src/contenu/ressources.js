@@ -80,3 +80,10 @@ export const AUCUN_RESULTAT = {
   sansMot: 'Aucune ressource de ce thème ne correspond aux types choisis.',
   bouton: 'Effacer les filtres',
 }
+
+// Rangée des vidéos et fenêtre de lecture
+export const VIDEOS = {
+  titre: 'Vidéos à voir',
+  intro: 'Des vidéos courtes pour entrer dans le sujet ; elles s’ouvrent ici, sans quitter la page.',
+  ouvrirYoutube: 'Ouvrir sur YouTube',
+}

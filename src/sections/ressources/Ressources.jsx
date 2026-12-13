@@ -9,7 +9,11 @@ import { ChampRecherche } from '../../composants/ui/ChampRecherche.jsx'
 import { Pastille } from '../../composants/ui/Pastille.jsx'
 import { CarteRessource } from '../../composants/ui/CarteRessource.jsx'
 import { EtatVide } from '../../composants/ui/EtatVide.jsx'
-import { THEMES, TYPES, RESSOURCES as R, EN_TETE_RESSOURCES as T, ACCROCHES, TYPE_COURT, AUCUN_RESULTAT } from '../../contenu/ressources.js'
+import { CarteVideo } from '../../composants/ui/CarteVideo.jsx'
+import { FenetreModale } from '../../composants/ui/FenetreModale.jsx'
+import { Bouton } from '../../composants/ui/Bouton.jsx'
+import { THEMES, TYPES, RESSOURCES as R, EN_TETE_RESSOURCES as T, ACCROCHES, TYPE_COURT, AUCUN_RESULTAT, VIDEOS } from '../../contenu/ressources.js'
+import { ExternalLink } from 'lucide-react'
 import { ICONES_THEMES, ICONES_TYPES } from './icones.js'
 import Quiz from './Quiz.jsx'
 
@@ -18,36 +22,6 @@ const sansAccent = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toL
 const texteRecherche = (r) => sansAccent(`${r.titre} ${r.d} ${r.src || ''} ${r.genre || ''}`)
 
 const nombreDuTheme = (th) => (th === 'tous' ? R.length : R.filter((r) => r.th === th).length)
-
-function Video({ r }) {
-  const [lancee, setLancee] = useState(false)
-  const [sansImage, setSansImage] = useState(false)
-  return (
-    <div className="video">
-      <div className="cadre">
-        {lancee
-          ? <iframe src={`https://www.youtube-nocookie.com/embed/${r.id}?autoplay=1`} title={r.titre} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
-          : <button className="vignette" onClick={() => setLancee(true)} aria-label={`Lire la vidéo : ${r.titre}`}>
-              {!sansImage && <img className="miniature" src={`https://i.ytimg.com/vi/${r.id}/hqdefault.jpg`} alt="" loading="lazy" onError={() => setSansImage(true)} />}
-              <span className="lecture"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z" /></svg></span>
-              <span className="titre-v">{r.titre}</span>
-            </button>}
-      </div>
-      <div className="leg"><strong>{r.titre}</strong>{r.d} <a href={`https://www.youtube.com/watch?v=${r.id}`} target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a></div>
-    </div>
-  )
-}
-
-// Vidéos (affichage provisoire, avant leur rangée dédiée)
-function ListeVideos({ videos }) {
-  if (!videos.length) return null
-  return (
-    <div className="carte">
-      <h3 className="sous">Vidéos</h3>
-      <div className="grille g2">{videos.map((r) => <Video key={r.id} r={r} />)}</div>
-    </div>
-  )
-}
 
 // Apparition en cascade, puis réorganisation douce quand les filtres changent
 const EASE = [0.22, 1, 0.36, 1]
@@ -86,6 +60,69 @@ function GrilleRessources({ liste }) {
         ))}
       </AnimatePresence>
     </div>
+  )
+}
+
+// Rangée des vidéos, en grandes cartes ; un clic ouvre la vidéo dans une fenêtre modale
+function RangeeVideos({ videos, onOuvrir }) {
+  const reduit = useReducedMotion()
+  const ref = useRef(null)
+  const vu = useInView(ref, { once: true, amount: 0.05 })
+  const IconeVideo = ICONES_TYPES.video
+  if (!videos.length) return null
+  return (
+    <div>
+      <h3 className="m-0 flex items-center gap-2 text-[24px] font-bold text-nuit"><IconeVideo size={22} className="text-roi" aria-hidden="true" />{VIDEOS.titre}</h3>
+      <p className="mt-1 mb-4 text-[16px] text-doux">{VIDEOS.intro}</p>
+      <div ref={ref} className="grid gap-5 md:grid-cols-2">
+        <AnimatePresence mode="popLayout">
+          {videos.map((r, i) => (
+            <CarteVideo
+              key={r.id}
+              id={r.id}
+              titre={r.titre}
+              description={r.d}
+              duree={r.duree}
+              niveau={r.niveau}
+              onClick={() => onOuvrir(r)}
+              {...(reduit ? {} : {
+                layout: true, custom: i, variants: VARIANTES, initial: 'cache', animate: vu ? 'visible' : 'cache', exit: 'sortie',
+                transition: { layout: { type: 'spring', stiffness: 300, damping: 32 } },
+              })}
+            />
+          ))}
+        </AnimatePresence>
+      </div>
+    </div>
+  )
+}
+
+// Fenêtre de lecture : vidéo YouTube sans cookies, en lecture automatique
+function FenetreVideo({ video, onFermer }) {
+  return (
+    <FenetreModale
+      ouverte={!!video}
+      onFermer={onFermer}
+      titre={video?.titre ?? ''}
+      pied={video && (
+        <>
+          <span className="text-[15px] text-doux">{video.duree && `Durée : ${video.duree}`}</span>
+          <Bouton variante="secondaire" href={`https://www.youtube.com/watch?v=${video.id}`} iconeApres={ExternalLink}>{VIDEOS.ouvrirYoutube}</Bouton>
+        </>
+      )}
+    >
+      {video && (
+        <div className="aspect-video w-full bg-nuit">
+          <iframe
+            className="block size-full border-0"
+            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
+            title={video.titre}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+        </div>
+      )}
+    </FenetreModale>
   )
 }
 
@@ -129,6 +166,7 @@ export default function Ressources() {
   const [theme, setTheme] = useState('analyse')
   const [types, setTypes] = useState(() => new Set(TYPES.map((t) => t[0])))
   const [q, setQ] = useState('')
+  const [video, setVideo] = useState(null)
   const m = sansAccent(q.trim())
   // Ressources du thème choisi ; dès qu'on cherche un mot, tous les thèmes
   const portee = useMemo(() => R.filter((r) => (m ? texteRecherche(r).includes(m) : theme === 'tous' || r.th === theme)), [m, theme])
@@ -154,13 +192,14 @@ export default function Ressources() {
         {liste.length === 0 && (
           <EtatVide titre={AUCUN_RESULTAT.titre} texte={m ? AUCUN_RESULTAT.avecMot(q.trim()) : AUCUN_RESULTAT.sansMot} action={AUCUN_RESULTAT.bouton} onAction={effacer} />
         )}
-        <ListeVideos videos={videos} />
+        <RangeeVideos videos={videos} onOuvrir={setVideo} />
         <GrilleRessources liste={autres} />
         <Apparait>
           <h3 className="sous" style={{ marginTop: 36 }}>Testez-vous</h3>
           <Quiz />
         </Apparait>
       </div>
+      <FenetreVideo video={video} onFermer={() => setVideo(null)} />
     </section>
   )
 }
