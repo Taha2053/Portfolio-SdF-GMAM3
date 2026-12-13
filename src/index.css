@@ -1,0 +1,9 @@
+/* Point d'entrée des styles.
+   Ordre des couches : variables du thème, styles actuels du site (« ancien »), puis utilitaires Tailwind.
+   La réinitialisation de Tailwind (preflight) n'est pas chargée : le site garde son apparence actuelle. */
+@layer theme, base, ancien, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "./styles.css" layer(ancien);
