@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
 import { AnimatePresence, useInView, useReducedMotion } from 'motion/react'
-import { Apparait } from '../../composants/ui/Apparait.jsx'
 import { Apparition } from '../../composants/ui/Apparition.jsx'
 import { TitreSection } from '../../composants/ui/TitreSection.jsx'
 import { CarteTheme } from '../../composants/ui/CarteTheme.jsx'
@@ -130,7 +129,7 @@ function FenetreVideo({ video, onFermer }) {
 function ChoixTheme({ theme, onChange }) {
   const [principaux, tous] = [THEMES.filter(([id]) => id !== 'tous'), THEMES.find(([id]) => id === 'tous')]
   return (
-    <div role="group" aria-label="Thème des ressources" className="mt-10">
+    <div id="ressources-themes" role="group" aria-label="Thème des ressources" className="mt-10">
       <Apparition className="grid gap-4 md:grid-cols-3" classeEnfant="h-full">
         {principaux.map(([id, nom]) => (
           <CarteTheme key={id} icone={ICONES_THEMES[id]} titre={nom} accroche={ACCROCHES[id]} nombre={nombreDuTheme(id)} actif={theme === id} onClick={() => onChange(id)} />
@@ -175,6 +174,12 @@ export default function Ressources() {
   // Au moins un type reste toujours actif
   const basculer = (t) => setTypes((s) => { const n = new Set(s); n.has(t) ? n.delete(t) : n.add(t); return n.size ? n : new Set([t]) })
   const effacer = () => { setQ(''); setTypes(new Set(TYPES.map((t) => t[0]))) }
+  // Depuis le quiz : affiche les ressources d'un thème et remonte jusqu'aux cartes de thème
+  const reduit = useReducedMotion()
+  const revoir = ({ theme: th }) => {
+    effacer(); setTheme(th)
+    document.getElementById('ressources-themes')?.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'start' })
+  }
   const ordre = TYPES.map((t) => t[0])
   const autres = liste.filter((r) => r.ty !== 'video').sort((a, b) => ordre.indexOf(a.ty) - ordre.indexOf(b.ty))
   const videos = liste.filter((r) => r.ty === 'video')
@@ -194,10 +199,9 @@ export default function Ressources() {
         )}
         <RangeeVideos videos={videos} onOuvrir={setVideo} />
         <GrilleRessources liste={autres} />
-        <Apparait>
-          <h3 className="sous" style={{ marginTop: 36 }}>Testez-vous</h3>
-          <Quiz />
-        </Apparait>
+        <Apparition className="pt-6">
+          <Quiz onRevoir={revoir} />
+        </Apparition>
       </div>
       <FenetreVideo video={video} onFermer={() => setVideo(null)} />
     </section>

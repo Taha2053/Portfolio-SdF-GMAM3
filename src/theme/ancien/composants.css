@@ -1,4 +1,4 @@
-/* Composants : onglets, cartes, ressources, quiz, études de cas, tableaux, boutons, démarche, équipe */
+/* Composants : onglets, cartes, liens de l’étude de cas 2, études de cas, tableaux et boutons */
 /* Onglets et puces de filtre */
 .onglets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
 .onglets button, .puce { border: 1px solid var(--ligne); background: var(--carte); color: var(--doux); padding: 8px 17px; border-radius: 999px; cursor: pointer; transition: all .15s; }
@@ -9,10 +9,7 @@
 
 .carte { background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 28px; }
 
-/* Ressources */
-.barre-outils { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
-.recherche { flex: 1 1 260px; border: 1px solid var(--ligne); border-radius: 999px; padding: 9px 18px; background: #fff; color: var(--texte); outline: none; }
-.recherche:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-clair); }
+/* Cartes de liens (onglets de l’étude de cas 2) */
 .res { display: flex; flex-direction: column; gap: 6px; background: var(--fond); border: 1px solid var(--ligne); border-radius: 12px; padding: 16px 18px;
   text-decoration: none; color: var(--texte); transition: border-color .15s, background .15s, transform .15s; }
 a.res:hover { border-color: var(--accent); background: #fff; transform: translateY(-2px); }
@@ -20,31 +17,6 @@ a.res:hover { border-color: var(--accent); background: #fff; transform: translat
 .res strong { color: var(--encre); font-size: 18px; line-height: 1.3; }
 .res span.d { font-size: 16px; color: var(--doux); }
 .res .src { font-size: 14px; color: var(--accent); margin-top: auto; padding-top: 4px; }
-.vide-msg { color: var(--doux); padding: 20px; text-align: center; border: 1px dashed var(--ligne); border-radius: 12px; }
-.video { background: var(--fond); border: 1px solid var(--ligne); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-.video .cadre { position: relative; aspect-ratio: 16 / 9; background: #0f1626; }
-.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.video .vignette { position: absolute; inset: 0; display: grid; place-items: center; cursor: pointer; color: #fff; border: 0; width: 100%;
-  background: linear-gradient(135deg, #14213d, #1d4e89); }
-.video .vignette .lecture { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.16); display: grid; place-items: center; transition: transform .15s; }
-.video .vignette:hover .lecture { transform: scale(1.08); background: rgba(255,255,255,.26); }
-.video .vignette .titre-v { position: absolute; left: 16px; right: 16px; bottom: 12px; text-align: left; font-size: 16px; color: #dfe6f1; }
-.video .leg { padding: 12px 16px 14px; font-size: 16px; }
-.video .leg strong { display: block; color: var(--encre); font-size: 17px; }
-.video .leg a { font-size: 14px; }
-
-/* Quiz */
-.quiz-q { font-size: 20px; color: var(--encre); margin: 0 0 14px; }
-.quiz-choix { display: grid; gap: 10px; }
-.quiz-choix button { text-align: left; border: 1px solid var(--ligne); background: var(--fond); border-radius: 12px; padding: 12px 16px; cursor: pointer; color: var(--texte); transition: all .15s; }
-.quiz-choix button:hover:not(:disabled) { border-color: var(--accent); background: #fff; }
-.quiz-choix button.bon { border-color: var(--vert); background: var(--vert-clair); color: var(--vert); }
-.quiz-choix button.faux { border-color: var(--rouge); background: #fbeceb; color: var(--rouge); }
-.quiz-expl { margin-top: 14px; padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--accent-clair); border-radius: 0 10px 10px 0; color: var(--encre); }
-.quiz-pied { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 12px; flex-wrap: wrap; }
-.quiz-points { display: flex; gap: 6px; }
-.quiz-points span { width: 10px; height: 10px; border-radius: 50%; background: var(--ligne); }
-.quiz-points span.fait { background: var(--accent); }
 
 /* Études de cas */
 .cas { padding: 0; overflow: hidden; }
@@ -109,7 +81,6 @@ ul.puces li { margin: 6px 0; }
   .kpi .v { font-size: 26px; }
 }
 
-
 .lien-depot { position: absolute; top: 26px; right: 28px; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.45);
   border-radius: 999px; padding: 6px 16px; font-size: 16px; transition: background .15s; }
 .lien-depot:hover { background: rgba(255,255,255,.12); color: #fff; }
@@ -117,13 +88,6 @@ ul.puces li { margin: 6px 0; }
 .cas-tete h3 { padding-right: 170px; }
 @media (max-width: 900px) { .cas-tete h3 { padding-right: 0; } }
 
-
 /* Pied de page */
 footer .liens-pied { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 8px; }
 
-
-.video .miniature { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.video .vignette::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,16,30,.05) 40%, rgba(10,16,30,.7)); }
-.video .vignette .lecture, .video .vignette .titre-v { z-index: 1; }
-.video .vignette .lecture { background: rgba(20,33,61,.72); position: relative; }
-.video .vignette .titre-v { text-shadow: 0 1px 3px rgba(0,0,0,.6); color: #fff; }

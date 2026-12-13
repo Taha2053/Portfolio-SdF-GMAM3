@@ -1,5 +1,7 @@
+import { forwardRef } from 'react'
+
 // Bouton : « principal » (bleu plein), « secondaire » (contour) ou « lien ».
-// Avec « href », c'est un lien <a> ; sinon un <button>.
+// Avec « href », c'est un lien <a> ; sinon un <button>. La ref est transmise (pour donner le focus).
 const BASE = 'inline-flex items-center justify-center gap-2 rounded-full border text-[17px] leading-tight no-underline cursor-pointer transition-colors duration-200 ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roi disabled:cursor-default disabled:opacity-45'
 const VARIANTES = {
@@ -8,7 +10,7 @@ const VARIANTES = {
   lien: 'border-transparent bg-transparent px-0 py-1 text-roi underline-offset-4 hover:underline',
 }
 
-export function Bouton({ variante = 'principal', href, icone: Icone, iconeApres: IconeApres, children, className = '', ...rest }) {
+export const Bouton = forwardRef(function Bouton({ variante = 'principal', href, icone: Icone, iconeApres: IconeApres, children, className = '', ...rest }, ref) {
   const classes = `${BASE} ${VARIANTES[variante] ?? VARIANTES.principal} ${className}`
   const contenu = (
     <>
@@ -19,7 +21,7 @@ export function Bouton({ variante = 'principal', href, icone: Icone, iconeApres:
   )
   if (href) {
     const externe = /^https?:/.test(href)
-    return <a href={href} className={classes} {...(externe ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...rest}>{contenu}</a>
+    return <a ref={ref} href={href} className={classes} {...(externe ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...rest}>{contenu}</a>
   }
-  return <button type="button" className={classes} {...rest}>{contenu}</button>
-}
+  return <button ref={ref} type="button" className={classes} {...rest}>{contenu}</button>
+})

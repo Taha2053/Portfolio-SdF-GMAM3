@@ -32,6 +32,7 @@ import { EtatVide } from '../../composants/ui/EtatVide.jsx'
 import { RESSOURCES } from '../../contenu/ressources.js'
 import { CarteVideo } from '../../composants/ui/CarteVideo.jsx'
 import { FenetreModale } from '../../composants/ui/FenetreModale.jsx'
+import { BarreAvancement } from '../../composants/ui/BarreAvancement.jsx'
 
 // Page cachée « #composants » : vitrine de chaque composant de base, avec des valeurs
 // tirées des deux études de cas. Elle ne fait pas partie du portfolio.
@@ -232,6 +233,10 @@ export default function PageComposants() {
             <VideoDemo />
           </Bloc>
 
+          <Bloc nom="BarreAvancement" description="Barre d'avancement en dégradé (rôle progressbar), utilisée par le quiz : la largeur glisse d'une valeur à l'autre.">
+            <AvancementDemo />
+          </Bloc>
+
           <Bloc nom="Onglets" description="L'indicateur glisse d'un onglet à l'autre. Au clavier : flèches gauche et droite.">
             <Onglets label="Démonstration des onglets" onglets={ONGLETS} actif={onglet} onChange={setOnglet} />
             <p className="mt-4 text-doux">Onglet actif : <b className="text-nuit">{ONGLETS.find(([c]) => c === onglet)[1]}</b></p>
@@ -294,6 +299,21 @@ function VideoDemo() {
         pied={<><span className="text-[15px] text-doux">Échap, clic à l'extérieur ou bouton pour fermer</span><Bouton variante="secondaire" onClick={() => setOuverte(false)}>Fermer</Bouton></>}>
         <p className="m-0 p-6 text-[17px] leading-relaxed text-texte">Dans la section Ressources, cette fenêtre affiche la vidéo YouTube (youtube-nocookie) en lecture automatique.</p>
       </FenetreModale>
+    </div>
+  )
+}
+
+// Démonstration de BarreAvancement
+function AvancementDemo() {
+  const [n, setN] = useState(2)
+  return (
+    <div className="max-w-xl">
+      <div className="mb-2 text-[16px] text-doux">Question {n} sur 5</div>
+      <BarreAvancement valeur={n} max={5} label={`${n} sur 5`} />
+      <div className="mt-4 flex gap-3">
+        <Bouton variante="secondaire" icone={ArrowLeft} onClick={() => setN((k) => Math.max(0, k - 1))}>Moins</Bouton>
+        <Bouton variante="secondaire" iconeApres={ArrowRight} onClick={() => setN((k) => Math.min(5, k + 1))}>Plus</Bouton>
+      </div>
     </div>
   )
 }
