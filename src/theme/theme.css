@@ -66,3 +66,44 @@
     scroll-behavior: auto !important;
   }
 }
+
+@layer components {
+  /* Curseur à piste en dégradé : la variable --p donne la part remplie (de 0 % à 100 %) */
+  .curseur-degrade {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    margin: 10px 0;
+    border-radius: 999px;
+    background:
+      linear-gradient(90deg, var(--color-roi), var(--color-indigo-vif)) 0 0 / var(--p, 0%) 100% no-repeat,
+      var(--color-ciel);
+    cursor: pointer;
+  }
+  .curseur-degrade::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--color-roi);
+    box-shadow: 0 4px 12px -4px rgb(11 31 77 / 0.45);
+    transition: transform 0.15s var(--ease-douce);
+  }
+  .curseur-degrade::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--color-roi);
+    box-shadow: 0 4px 12px -4px rgb(11 31 77 / 0.45);
+    transition: transform 0.15s var(--ease-douce);
+  }
+  .curseur-degrade::-moz-range-track { background: transparent; }
+  .curseur-degrade:hover::-webkit-slider-thumb,
+  .curseur-degrade:active::-webkit-slider-thumb { transform: scale(1.15); }
+  .curseur-degrade:hover::-moz-range-thumb,
+  .curseur-degrade:active::-moz-range-thumb { transform: scale(1.15); }
+  .curseur-degrade:focus-visible { outline: 2px solid var(--color-roi); outline-offset: 6px; }
+}

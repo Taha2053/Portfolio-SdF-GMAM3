@@ -33,6 +33,20 @@ import { RESSOURCES } from '../../contenu/ressources.js'
 import { CarteVideo } from '../../composants/ui/CarteVideo.jsx'
 import { FenetreModale } from '../../composants/ui/FenetreModale.jsx'
 import { BarreAvancement } from '../../composants/ui/BarreAvancement.jsx'
+import { EnTeteEtude } from '../../composants/ui/EnTeteEtude.jsx'
+import { PanneauOnglet } from '../../composants/ui/PanneauOnglet.jsx'
+import { Encadre } from '../../composants/ui/Encadre.jsx'
+import { FriseVerticale } from '../../composants/ui/FriseVerticale.jsx'
+import { CarteLabo } from '../../composants/ui/CarteLabo.jsx'
+import { CurseurAge } from '../../composants/ui/CurseurAge.jsx'
+import { Selecteur } from '../../composants/ui/Selecteur.jsx'
+import { GraphiqueVisible } from '../../composants/ui/GraphiqueVisible.jsx'
+import { BarresClassees } from '../../composants/ui/BarresClassees.jsx'
+import { FigureZoom } from '../../composants/ui/FigureZoom.jsx'
+import { EN_TETE_CAS1, CONTEXTE_CAS1, CONCLUSIONS_CAS1, ETAPES_CAS1, LABOS_CAS1, NOMS_POLITIQUES } from '../../contenu/cas1.js'
+import { fr } from '../../theme/format.js'
+import imgDashboard from '../../assets/img/c1_dashboard.jpg'
+import { Lightbulb } from 'lucide-react'
 
 // Page cachée « #composants » : vitrine de chaque composant de base, avec des valeurs
 // tirées des deux études de cas. Elle ne fait pas partie du portfolio.
@@ -252,6 +266,37 @@ export default function PageComposants() {
               </div>
             </Carte>
           </Bloc>
+
+          <Bloc nom="EnTeteEtude" description="Grand bloc bleu nuit en tête d'une étude : « Réalisée par … », titre, noms, données, pastilles des méthodes et bouton du dépôt GitHub.">
+            <EnTeteEtude {...EN_TETE_CAS1} />
+          </Bloc>
+
+          <Bloc nom="PanneauOnglet" description="Contenu d'onglet qui s'efface et glisse en place à chaque changement ; relié à son onglet pour les lecteurs d'écran.">
+            <PanneauDemo />
+          </Bloc>
+
+          <Bloc nom="Encadre" description="Encadré mis en valeur, bleu (problématique) ou vert (perspectives).">
+            <div className="grid gap-4 md:grid-cols-2">
+              <Encadre titre="Problématique" icone={Lightbulb}>{CONTEXTE_CAS1.problematique}</Encadre>
+              <Encadre ton="vert" titre="Perspectives">{CONCLUSIONS_CAS1.perspectives}</Encadre>
+            </div>
+          </Bloc>
+
+          <Bloc nom="FriseVerticale" description="Étapes reliées par une ligne verticale ; chaque étape se déplie au clic avec une animation de hauteur.">
+            <FriseVerticale etapes={ETAPES_CAS1.slice(0, 3).map((e, i) => ({ ...e, icone: [Activity, Wrench, Gauge][i] }))} className="max-w-3xl" />
+          </Bloc>
+
+          <Bloc nom="CarteLabo, CurseurAge, Selecteur et GraphiqueVisible" description="Carte de laboratoire (icône, titre, consigne, commandes) ; curseur à piste en dégradé ; liste de choix restylée ; zone de graphique montée seulement à l'entrée dans l'écran.">
+            <LaboDemo />
+          </Bloc>
+
+          <Bloc nom="BarresClassees" description="Barres horizontales classées en dégradé bleu, qui glissent à leur nouvelle place quand l'ordre change.">
+            <BarresDemo />
+          </Bloc>
+
+          <Bloc nom="FigureZoom" description="Figure agrandissable au clic dans une fenêtre modale.">
+            <div className="max-w-xl"><FigureZoom src={imgDashboard} alt={LABOS_CAS1.figure.alt} legende={LABOS_CAS1.figure.legende} /></div>
+          </Bloc>
         </div>
       </div>
     </div>
@@ -315,5 +360,48 @@ function AvancementDemo() {
         <Bouton variante="secondaire" iconeApres={ArrowRight} onClick={() => setN((k) => Math.min(5, k + 1))}>Plus</Bouton>
       </div>
     </div>
+  )
+}
+
+// Démonstration de PanneauOnglet avec Onglets
+function PanneauDemo() {
+  const [o, setO] = useState(ONGLETS[0][0])
+  return (
+    <Carte>
+      <Onglets label="Démonstration du panneau" idBase="demo-panneau" onglets={ONGLETS} actif={o} onChange={setO} />
+      <PanneauOnglet cle={o} idBase="demo-panneau" className="mt-5">
+        <p className="m-0 text-[17px]">Contenu de l'onglet « {ONGLETS.find(([c]) => c === o)[1]} ».</p>
+      </PanneauOnglet>
+    </Carte>
+  )
+}
+
+// Démonstration de CarteLabo, CurseurAge, Selecteur et GraphiqueVisible
+function LaboDemo() {
+  const [t, setT] = useState(LABOS_CAS1.fiabilite.curseur.defaut)
+  const [m, setM] = useState(LABOS_CAS1.rul.moteurDefaut)
+  return (
+    <CarteLabo icone={Activity} titre="Laboratoire de démonstration" consigne="Une phrase qui explique quoi faire."
+      commandes={<Selecteur label="Moteur" valeur={m} onChange={setM} options={CAS1.table.map((r) => [String(r.unit), `Moteur ${r.unit} · ${r.state}`])} className="w-56" />}>
+      <CurseurAge libelle="Âge du moteur" unite="cycles" valeur={t} onChange={setT} min={LABOS_CAS1.fiabilite.curseur.min} max={LABOS_CAS1.fiabilite.curseur.max} className="max-w-xl" />
+      <GraphiqueVisible label="Zone de graphique" hauteur={120} hauteurMobile={100} className="mt-4">
+        <div className="grid size-full place-items-center rounded-bloc bg-ciel text-roi">Moteur {m}, {t} cycles</div>
+      </GraphiqueVisible>
+    </CarteLabo>
+  )
+}
+
+// Démonstration de BarresClassees : coût des politiques selon le rapport Cc / Cp
+function BarresDemo() {
+  const [k, setK] = useState(0)
+  const row = CAS1.rapports[k]
+  const lignes = Object.keys(NOMS_POLITIQUES).map((p) => ({ cle: p, nom: NOMS_POLITIQUES[p], valeur: row[p], ton: p === 'lstm' ? 'fort' : undefined })).sort((a, b) => a.valeur - b.valeur)
+  return (
+    <Carte>
+      <div className="mb-4 flex flex-wrap gap-2">
+        {CAS1.rapports.map((r, i) => <Pastille key={r.rapport} actif={i === k} onClick={() => setK(i)}>{fr(r.rapport, r.rapport % 1 ? 1 : 0)}</Pastille>)}
+      </div>
+      <BarresClassees lignes={lignes} label="Coût des politiques" />
+    </Carte>
   )
 }
