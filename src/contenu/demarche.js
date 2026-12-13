@@ -16,3 +16,13 @@ export const ETAPES_DEMARCHE = [
     cas2: 'L’intervalle à 90 % du Wiener ne contient la vraie RUL que dans 54 % des cas.',
     lecon: 'Les deux modèles probabilistes sont trop sûrs d’eux : calibrer les intervalles est la prochaine étape commune.' },
 ]
+
+// En-tête de la section et libellés des deux volets
+export const EN_TETE_DEMARCHE = {
+  surtitre: 'Méthode commune',
+  titre: 'Deux études, une même démarche',
+  motCle: 'une même démarche',
+  intro: 'Parcourez les étapes pour comparer ce que chaque étude a trouvé.',
+  volets: { cas1: 'Turboréacteurs · étude de cas 1', cas2: 'Roulements · étude de cas 2' },
+  lecon: 'Ce qu’on en retient',
+}
