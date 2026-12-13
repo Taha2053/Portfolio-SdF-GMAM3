@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Activity, ArrowLeft, ArrowRight, Download, Gauge, RotateCcw, ShieldCheck, Timer } from 'lucide-react'
+import { Activity, ArrowLeft, ArrowRight, BookOpen, Cog, Download, Gauge, Plane, RotateCcw, ShieldCheck, Timer } from 'lucide-react'
 import { Apparition } from '../../composants/ui/Apparition.jsx'
 import { Compteur } from '../../composants/ui/Compteur.jsx'
 import { AnneauStat } from '../../composants/ui/AnneauStat.jsx'
@@ -15,8 +15,9 @@ import { RangeeChiffres } from '../../composants/ui/RangeeChiffres.jsx'
 import { CourbeAnimee } from '../../composants/ui/CourbeAnimee.jsx'
 import { CarteFlottante } from '../../composants/ui/CarteFlottante.jsx'
 import { FondDecoratif } from '../../composants/ui/FondDecoratif.jsx'
+import { CarteLien } from '../../composants/ui/CarteLien.jsx'
 import { THEME } from '../../theme/couleurs.js'
-import { CHIFFRES_HEROS, COMPOSITION_HEROS } from '../../contenu/accueil.js'
+import { CHIFFRES_HEROS, COMPOSITION_HEROS, SOMMAIRE } from '../../contenu/accueil.js'
 import { ETAPES_DEMARCHE } from '../../contenu/demarche.js'
 import CAS1 from '../../donnees/cas1.json'
 import CAS2 from '../../donnees/cas2.json'
@@ -172,6 +173,12 @@ export default function PageComposants() {
               <CarteFlottante delai={1} periode={8}>
                 <Carte className="flex items-center gap-3 px-4 py-3"><AnneauStat valeur={COMPOSITION_HEROS.disponibilite.valeur} dec={2} taille={74} epaisseur={7} /><div className="text-[14px] text-doux">{COMPOSITION_HEROS.disponibilite.libelle}</div></Carte>
               </CarteFlottante>
+            </div>
+          </Bloc>
+
+          <Bloc nom="CarteLien" description="Grande carte entièrement cliquable : numéro en dégradé, icône, titre, phrase et flèche qui glisse au survol (sommaire de l'accueil).">
+            <div className="grid gap-4 md:grid-cols-3">
+              {SOMMAIRE.map((s, i) => <CarteLien key={s.href} {...s} icone={[BookOpen, Plane, Cog][i]} />)}
             </div>
           </Bloc>
 

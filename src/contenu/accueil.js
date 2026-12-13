@@ -63,3 +63,15 @@ export const ANNEAUX = [
   { valeur: CAS2.couverture.moyenne * 100, dec: 0, couleur: 'surveillance', libelle: 'Couverture réelle des intervalles de prédiction', etude: 'Les deux études',
     note: 'Objectif : 80 % (étude 1) ou 90 % (étude 2). Les intervalles sont trop étroits.' },
 ]
+
+// Sommaire : les trois sections du portfolio
+export const EN_TETE_SOMMAIRE = {
+  surtitre: 'Sommaire',
+  titre: 'Trois sections à parcourir',
+  motCle: 'Trois sections',
+}
+export const SOMMAIRE = [
+  { numero: '01', href: '#ressources', titre: 'Ressources & Références', phrase: 'Analyse des risques, prévention des risques et fiabilité humaine : recherche, filtres, vidéos et un quiz pour se tester.' },
+  { numero: '02', href: '#cas1', titre: 'Étude de cas 1', phrase: 'Turboréacteurs NASA C-MAPSS : indices FMDS et maintenance prédictive. Réalisée par Eya et Selma.' },
+  { numero: '03', href: '#cas2', titre: 'Étude de cas 2', phrase: 'Roulements FEMTO-ST / PRONOSTIA : étude comparative de pronostic. Réalisée par Rami, Farah et Selim.' },
+]
