@@ -17,6 +17,7 @@ import { CarteFlottante } from '../../composants/ui/CarteFlottante.jsx'
 import { FondDecoratif } from '../../composants/ui/FondDecoratif.jsx'
 import { CarteLien } from '../../composants/ui/CarteLien.jsx'
 import { Avatar } from '../../composants/ui/Avatar.jsx'
+import { IconeGithub } from '../../composants/ui/IconeGithub.jsx'
 import { GROUPES } from '../../contenu/equipe.js'
 import { THEME } from '../../theme/couleurs.js'
 import { CHIFFRES_HEROS, COMPOSITION_HEROS, SOMMAIRE } from '../../contenu/accueil.js'
@@ -144,6 +145,15 @@ export default function PageComposants() {
               <Logo taille={56} />
               <Logo taille={88} />
               <span className="flex items-center gap-2.5 text-[19px] font-bold text-nuit"><Logo taille={34} />Portfolio <span className="text-roi">SdF</span> · GMAM 3</span>
+            </div>
+          </Bloc>
+
+          <Bloc nom="IconeGithub" description="Logo officiel de GitHub en SVG, utilisable comme une icône lucide (taille, couleur du texte).">
+            <div className="flex flex-wrap items-center gap-5 text-nuit">
+              <IconeGithub size={18} />
+              <IconeGithub size={28} className="text-roi" />
+              <Bouton variante="secondaire" icone={IconeGithub} href="#composants">Voir sur GitHub</Bouton>
+              <Bouton variante="lien" icone={IconeGithub} href="#composants">Dépôt GitHub</Bouton>
             </div>
           </Bloc>
 

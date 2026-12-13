@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { GitBranch, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
+import { IconeGithub } from '../ui/IconeGithub.jsx'
 import { Logo } from '../ui/Logo.jsx'
 import { BarreDeProgression } from './BarreDeProgression.jsx'
 import { LIENS } from '../../contenu/liens.js'
@@ -88,7 +89,7 @@ export function Navigation() {
             rel="noopener noreferrer"
             className="hidden items-center gap-2 rounded-full border border-roi/35 bg-white/70 px-4 py-2 text-[16px] text-roi no-underline transition-colors duration-200 hover:border-roi hover:bg-ciel sm:inline-flex"
           >
-            <GitBranch size={17} strokeWidth={2} aria-hidden="true" />
+            <IconeGithub size={17} />
             Voir sur GitHub
           </a>
           <button
@@ -130,7 +131,7 @@ export function Navigation() {
               ))}
               <li className="sm:hidden">
                 <a href={LIENS.depotPortfolio} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-bloc px-4 py-3 text-[18px] text-roi no-underline hover:bg-fond">
-                  <GitBranch size={18} aria-hidden="true" /> Voir sur GitHub
+                  <IconeGithub size={18} /> Voir sur GitHub
                 </a>
               </li>
             </ul>

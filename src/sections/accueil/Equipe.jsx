@@ -1,4 +1,5 @@
-import { GitBranch, GraduationCap } from 'lucide-react'
+import { GraduationCap } from 'lucide-react'
+import { IconeGithub } from '../../composants/ui/IconeGithub.jsx'
 import { TitreSection } from '../../composants/ui/TitreSection.jsx'
 import { Apparition } from '../../composants/ui/Apparition.jsx'
 import { Carte } from '../../composants/ui/Carte.jsx'
@@ -20,7 +21,7 @@ export default function Equipe() {
           <div key={g.etude} className={k === 0 ? 'lg:col-span-2' : 'lg:col-span-3'}>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <Badge ton={k === 0 ? 'neutre' : 'bon'}>{g.titre}</Badge>
-              <Bouton variante="lien" href={g.depot} icone={GitBranch}>Dépôt GitHub</Bouton>
+              <Bouton variante="lien" href={g.depot} icone={IconeGithub}>Dépôt GitHub</Bouton>
             </div>
             <Apparition className={`grid gap-3 ${g.membres.length > 2 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`} classeEnfant="h-full" decalage={0.07}>
               {g.membres.map((m) => (
