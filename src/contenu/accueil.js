@@ -46,3 +46,20 @@ export const COMPOSITION_HEROS = {
   rmseWiener: { valeur: WIENER.rmse_min, dec: 1, unite: 'min', libelle: 'RMSE du Wiener, roulements' },
   disponibilite: { valeur: CAS1.dispo.A * 100, dec: 2, libelle: 'Disponibilité intrinsèque des turboréacteurs' },
 }
+
+// Chiffres clés en anneaux
+const LSTM = CAS1.politiques.find((p) => p.politique === 'lstm')
+const WIENER_PREDICTIF = CAS2.economie['Prédictive (Wiener)']
+export const EN_TETE_ANNEAUX = {
+  surtitre: 'Chiffres clés',
+  titre: 'Les résultats en un coup d’œil',
+  motCle: 'en un coup d’œil',
+  intro: 'Quatre résultats tirés des données des deux études : ce que la flotte garantit, ce que la prédiction fait gagner, et la limite qui reste à corriger.',
+}
+export const ANNEAUX = [
+  { valeur: CAS1.dispo.A * 100, dec: 2, couleur: 'degrade', libelle: 'Disponibilité intrinsèque des turboréacteurs', etude: 'Étude de cas 1' },
+  { valeur: LSTM.gain_vs_corrective, dec: 0, couleur: 'bon', libelle: 'Baisse du coût avec la règle LSTM, par rapport au correctif', etude: 'Étude de cas 1' },
+  { valeur: WIENER_PREDICTIF.gain_vs_corrective_pct, dec: 0, couleur: 'bon', libelle: 'Baisse du coût par heure avec le Wiener prédictif (roulements)', etude: 'Étude de cas 2' },
+  { valeur: CAS2.couverture.moyenne * 100, dec: 0, couleur: 'surveillance', libelle: 'Couverture réelle des intervalles de prédiction', etude: 'Les deux études',
+    note: 'Objectif : 80 % (étude 1) ou 90 % (étude 2). Les intervalles sont trop étroits.' },
+]

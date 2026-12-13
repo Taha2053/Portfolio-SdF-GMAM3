@@ -2,6 +2,7 @@ import { Apparait } from '../../composants/ui/Apparait.jsx'
 import Heros from './Heros.jsx'
 import Equipe from './Equipe.jsx'
 import Demarche from './Demarche.jsx'
+import ChiffresCles from './ChiffresCles.jsx'
 
 // Accueil : héros, démarche commune, sommaire et équipe
 export default function Accueil() {
@@ -9,6 +10,7 @@ export default function Accueil() {
     <>
       <Heros />
       <Demarche />
+      <ChiffresCles />
       <div className="conteneur-classique">
         <div className="sommaire">
           <a href="#ressources"><span className="num">Section 1</span><strong>Ressources &amp; Références</strong><span className="d">Recherche, filtres, vidéos et un quiz pour se tester</span></a>
