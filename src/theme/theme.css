@@ -1,0 +1,68 @@
+/* Thème bleu du portfolio : la seule source des couleurs, rayons, ombres et polices.
+   Chaque variable devient une classe Tailwind : --color-roi donne bg-roi, text-roi, border-roi, etc. */
+@theme {
+  /* Police unique : Times New Roman, pour le texte, les titres, les boutons et les chiffres */
+  --font-sans: "Times New Roman", Times, "Liberation Serif", serif;
+  --font-serif: "Times New Roman", Times, "Liberation Serif", serif;
+  --font-mono: "Times New Roman", Times, "Liberation Serif", serif;
+
+  /* Bleus */
+  --color-nuit: #0b1f4d;          /* titres et blocs foncés */
+  --color-nuit-clair: #16306b;
+  --color-roi: #1d4ed8;           /* couleur principale */
+  --color-roi-fonce: #1e40af;
+  --color-ciel: #eaf1ff;          /* fond des cartes bleutées */
+  --color-indigo-vif: #6366f1;    /* fin du dégradé d'accent */
+
+  /* Fonds, textes et bordures */
+  --color-fond: #f6f8fc;
+  --color-carte: #ffffff;
+  --color-bordure: #e3e8f2;
+  --color-texte: #1f2a44;
+  --color-doux: #5b6683;
+
+  /* Couleurs d'état */
+  --color-bon: #15803d;
+  --color-bon-clair: #e8f6ee;
+  --color-surveillance: #c2410c;
+  --color-surveillance-clair: #fff1e6;
+  --color-critique: #b91c1c;
+  --color-critique-clair: #fdecec;
+
+  /* Coins arrondis et ombres douces */
+  --radius-carte: 1.25rem;
+  --radius-bloc: 0.875rem;
+  --shadow-douce: 0 1px 2px rgb(11 31 77 / 0.04), 0 8px 24px -12px rgb(11 31 77 / 0.18);
+  --shadow-elevee: 0 2px 4px rgb(11 31 77 / 0.05), 0 20px 40px -18px rgb(11 31 77 / 0.32);
+
+  /* Courbe d'animation commune */
+  --ease-douce: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dégradé d'accent bleu → indigo-violet, à utiliser avec parcimonie */
+@utility texte-degrade {
+  background-image: linear-gradient(90deg, var(--color-roi), var(--color-indigo-vif));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility fond-degrade {
+  background-image: linear-gradient(135deg, var(--color-roi), var(--color-indigo-vif));
+}
+
+/* Effet « verre » : fond blanc semi-transparent et flouté */
+@utility verre {
+  background-color: rgb(255 255 255 / 0.68);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+/* Si l'utilisateur a désactivé les animations, on les coupe toutes (anciens styles compris) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
