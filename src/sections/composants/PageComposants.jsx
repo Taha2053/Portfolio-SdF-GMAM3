@@ -227,7 +227,7 @@ export default function PageComposants() {
             <CartesThemeDemo />
           </Bloc>
 
-          <Bloc nom="ChampRecherche et Pastille" description="Champ de recherche avec loupe, bouton pour effacer, Échap et raccourci « / » ; pastilles de filtre à bascule avec icône et nombre.">
+          <Bloc nom="ChampRecherche et Pastille" description="Champ de recherche avec loupe, bouton pour effacer, Échap et raccourci « / » ; pastilles de filtre à bascule avec icône et nombre, ou avec la couleur d'une série de graphique.">
             <RechercheDemo />
           </Bloc>
 
@@ -326,6 +326,11 @@ function RechercheDemo() {
       <div className="mt-4 flex flex-wrap gap-2">
         {[['site', 'Sites et liens', Globe, 12], ['video', 'Vidéos', CirclePlay, 6], ['logiciel', 'Logiciels et outils', Wrench, 9]].map(([k, nom, Icone, n]) => (
           <Pastille key={k} icone={Icone} nombre={n} actif={actifs.has(k)} onClick={() => basculer(k)}>{nom}</Pastille>
+        ))}
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {[['Wiener', THEME.roi], ['LSTM', '#db2777']].map(([nom, c]) => (
+          <Pastille key={nom} couleur={c} actif={actifs.has(nom)} onClick={() => basculer(nom)}>{nom}</Pastille>
         ))}
       </div>
     </div>
