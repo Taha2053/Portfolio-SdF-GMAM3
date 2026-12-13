@@ -1,3 +1,6 @@
 node_modules/
 .DS_Store
 *.log
+
+# Captures d’écran de vérification (gardées en local, pas dans le dépôt)
+captures/
