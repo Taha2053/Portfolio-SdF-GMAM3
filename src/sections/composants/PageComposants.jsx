@@ -27,6 +27,9 @@ import CAS2 from '../../donnees/cas2.json'
 import { CarteTheme } from '../../composants/ui/CarteTheme.jsx'
 import { ChampRecherche } from '../../composants/ui/ChampRecherche.jsx'
 import { Pastille } from '../../composants/ui/Pastille.jsx'
+import { CarteRessource } from '../../composants/ui/CarteRessource.jsx'
+import { EtatVide } from '../../composants/ui/EtatVide.jsx'
+import { RESSOURCES } from '../../contenu/ressources.js'
 
 // Page cachée « #composants » : vitrine de chaque composant de base, avec des valeurs
 // tirées des deux études de cas. Elle ne fait pas partie du portfolio.
@@ -209,6 +212,18 @@ export default function PageComposants() {
 
           <Bloc nom="ChampRecherche et Pastille" description="Champ de recherche avec loupe, bouton pour effacer, Échap et raccourci « / » ; pastilles de filtre à bascule avec icône et nombre.">
             <RechercheDemo />
+          </Bloc>
+
+          <Bloc nom="CarteRessource" description="Carte de ressource entièrement cliquable (nouvel onglet) : icône du type, badges du type et du niveau, titre, description et domaine avec une flèche qui glisse au survol.">
+            <div className="grid gap-4 md:grid-cols-2">
+              {[RESSOURCES[0], RESSOURCES[8]].map((r, i) => (
+                <CarteRessource key={r.url} href={r.url} icone={[Globe, Wrench][i]} type={['Site', 'Outil'][i]} niveau={r.niveau} genre={r.genre} titre={r.titre} description={r.d} domaine={r.src} />
+              ))}
+            </div>
+          </Bloc>
+
+          <Bloc nom="EtatVide" description="Message illustré quand une liste est vide, avec une action pour revenir en arrière.">
+            <EtatVide titre="Aucune ressource ne correspond" texte="Exemple de message quand la recherche ne donne rien." action="Effacer les filtres" onAction={() => {}} />
           </Bloc>
 
           <Bloc nom="Onglets" description="L'indicateur glisse d'un onglet à l'autre. Au clavier : flèches gauche et droite.">

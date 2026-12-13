@@ -1,13 +1,17 @@
+import { useId } from 'react'
 import { motion } from 'motion/react'
 import { Compteur } from './Compteur.jsx'
 
 // Carte de thème sélectionnable : icône, titre, phrase d'accroche et nombre de ressources (compteur animé).
 // La carte active a une bordure en dégradé et s'élève légèrement. C'est un bouton (aria-pressed).
 export function CarteTheme({ icone: Icone, titre, accroche, nombre, unite = 'ressources', actif = false, onClick, compacte = false, className = '' }) {
+  const id = useId()
   return (
     <motion.button
       type="button"
       aria-pressed={actif}
+      aria-label={`${titre}, ${nombre} ${unite}`}
+      aria-describedby={accroche ? id : undefined}
       onClick={onClick}
       animate={{ y: actif ? -4 : 0 }}
       whileHover={actif ? undefined : { y: -2 }}
@@ -28,7 +32,7 @@ export function CarteTheme({ icone: Icone, titre, accroche, nombre, unite = 'res
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="text-[21px] leading-tight font-bold text-nuit">{titre}</span>
-          {accroche && <span className="mt-1.5 text-[16px] leading-relaxed text-doux">{accroche}</span>}
+          {accroche && <span id={id} className="mt-1.5 text-[16px] leading-relaxed text-doux">{accroche}</span>}
         </span>
         {compacte && <span className="shrink-0 text-[17px] text-nuit tabular-nums"><b><Compteur valeur={nombre} dec={0} /></b> <span className="text-[14px] text-doux">{unite}</span></span>}
       </span>

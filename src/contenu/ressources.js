@@ -69,3 +69,14 @@ export const ACCROCHES = {
   humaine: 'Comprendre l’erreur humaine et les barrières imparfaites, du modèle de Reason aux méthodes d’évaluation.',
   tous: 'Toutes les ressources des trois thèmes réunies.',
 }
+
+// Nom court de chaque type, pour le badge des cartes
+export const TYPE_COURT = { site: 'Site', video: 'Vidéo', logiciel: 'Outil', lecture: 'Lecture' }
+
+// Message quand aucune ressource ne correspond
+export const AUCUN_RESULTAT = {
+  titre: 'Aucune ressource ne correspond',
+  avecMot: (mot) => `Rien ne correspond à « ${mot} » avec les filtres choisis. Essayez un autre mot ou élargissez les filtres.`,
+  sansMot: 'Aucune ressource de ce thème ne correspond aux types choisis.',
+  bouton: 'Effacer les filtres',
+}

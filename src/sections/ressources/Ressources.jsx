@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
+import { AnimatePresence, useInView, useReducedMotion } from 'motion/react'
 import { Apparait } from '../../composants/ui/Apparait.jsx'
 import { Apparition } from '../../composants/ui/Apparition.jsx'
 import { TitreSection } from '../../composants/ui/TitreSection.jsx'
@@ -6,7 +7,9 @@ import { CarteTheme } from '../../composants/ui/CarteTheme.jsx'
 import { Carte as CarteUi } from '../../composants/ui/Carte.jsx'
 import { ChampRecherche } from '../../composants/ui/ChampRecherche.jsx'
 import { Pastille } from '../../composants/ui/Pastille.jsx'
-import { THEMES, TYPES, RESSOURCES as R, EN_TETE_RESSOURCES as T, ACCROCHES } from '../../contenu/ressources.js'
+import { CarteRessource } from '../../composants/ui/CarteRessource.jsx'
+import { EtatVide } from '../../composants/ui/EtatVide.jsx'
+import { THEMES, TYPES, RESSOURCES as R, EN_TETE_RESSOURCES as T, ACCROCHES, TYPE_COURT, AUCUN_RESULTAT } from '../../contenu/ressources.js'
 import { ICONES_THEMES, ICONES_TYPES } from './icones.js'
 import Quiz from './Quiz.jsx'
 
@@ -35,31 +38,53 @@ function Video({ r }) {
   )
 }
 
-function Carte({ r }) {
+// Vidéos (affichage provisoire, avant leur rangée dédiée)
+function ListeVideos({ videos }) {
+  if (!videos.length) return null
   return (
-    <a className="res" href={r.url} target="_blank" rel="noopener noreferrer">
-      <span className="type">{r.genre}</span><strong>{r.titre}</strong><span className="d">{r.d}</span><span className="src">{r.src}</span>
-    </a>
+    <div className="carte">
+      <h3 className="sous">Vidéos</h3>
+      <div className="grille g2">{videos.map((r) => <Video key={r.id} r={r} />)}</div>
+    </div>
   )
 }
 
-// Liste des ressources retenues, rangées par type
-function ListeRessources({ liste, types, q }) {
+// Apparition en cascade, puis réorganisation douce quand les filtres changent
+const EASE = [0.22, 1, 0.36, 1]
+const VARIANTES = {
+  cache: { opacity: 0, y: 18, scale: 0.98 },
+  visible: (i) => ({ opacity: 1, y: 0, scale: 1, transition: { duration: 0.45, ease: EASE, delay: Math.min(i, 9) * 0.05 } }),
+  sortie: { opacity: 0, scale: 0.96, transition: { duration: 0.2 } },
+}
+
+// Grille des ressources (hors vidéos), dans l'ordre des types.
+// Chaque carte attend que la grille soit à l'écran pour apparaître ; les cartes ajoutées
+// par un changement de filtre entrent de la même façon, les autres glissent à leur place.
+function GrilleRessources({ liste }) {
+  const reduit = useReducedMotion()
+  const ref = useRef(null)
+  const vu = useInView(ref, { once: true, amount: 0.05 })
   return (
-    <div className="carte">
-      {TYPES.filter(([id]) => types.has(id)).map(([id, nom]) => {
-        const l = liste.filter((r) => r.ty === id)
-        if (!l.length) return null
-        return (
-          <div key={id}>
-            <h3 className="sous">{nom}</h3>
-            <div className={`grille ${id === 'video' ? 'g2' : 'g3'}`}>
-              {l.map((r) => (id === 'video' ? <Video key={r.id} r={r} /> : <Carte key={r.url} r={r} />))}
-            </div>
-          </div>
-        )
-      })}
-      {!liste.length && <div className="vide-msg">Aucune ressource ne correspond à « {q} ». Essayez un autre mot.</div>}
+    <div ref={ref} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <AnimatePresence mode="popLayout">
+        {liste.map((r, i) => (
+          <CarteRessource
+            key={r.url}
+            href={r.url}
+            icone={ICONES_TYPES[r.ty]}
+            type={TYPE_COURT[r.ty]}
+            niveau={r.niveau}
+            genre={r.genre}
+            titre={r.titre}
+            description={r.d}
+            domaine={r.src}
+            {...(reduit ? {} : {
+              layout: true, custom: i, variants: VARIANTES, initial: 'cache', animate: vu ? 'visible' : 'cache', exit: 'sortie',
+              transition: { layout: { type: 'spring', stiffness: 300, damping: 32 } },
+            })}
+          />
+        ))}
+      </AnimatePresence>
     </div>
   )
 }
@@ -111,6 +136,10 @@ export default function Ressources() {
   const nombres = Object.fromEntries(TYPES.map(([id]) => [id, portee.filter((r) => r.ty === id).length]))
   // Au moins un type reste toujours actif
   const basculer = (t) => setTypes((s) => { const n = new Set(s); n.has(t) ? n.delete(t) : n.add(t); return n.size ? n : new Set([t]) })
+  const effacer = () => { setQ(''); setTypes(new Set(TYPES.map((t) => t[0]))) }
+  const ordre = TYPES.map((t) => t[0])
+  const autres = liste.filter((r) => r.ty !== 'video').sort((a, b) => ordre.indexOf(a.ty) - ordre.indexOf(b.ty))
+  const videos = liste.filter((r) => r.ty === 'video')
 
   return (
     <section id="ressources" className="mx-auto max-w-[1180px] px-4 py-14 sm:px-6 sm:py-16">
@@ -121,8 +150,12 @@ export default function Ressources() {
       <div className="mt-6">
         <BarreOutils q={q} setQ={setQ} types={types} basculer={basculer} nombres={nombres} nbResultats={liste.length} />
       </div>
-      <div className="mt-6">
-        <Apparait><ListeRessources liste={liste} types={types} q={q} /></Apparait>
+      <div className="mt-6 space-y-6">
+        {liste.length === 0 && (
+          <EtatVide titre={AUCUN_RESULTAT.titre} texte={m ? AUCUN_RESULTAT.avecMot(q.trim()) : AUCUN_RESULTAT.sansMot} action={AUCUN_RESULTAT.bouton} onAction={effacer} />
+        )}
+        <ListeVideos videos={videos} />
+        <GrilleRessources liste={autres} />
         <Apparait>
           <h3 className="sous" style={{ marginTop: 36 }}>Testez-vous</h3>
           <Quiz />
