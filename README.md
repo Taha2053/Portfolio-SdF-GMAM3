@@ -33,20 +33,21 @@ npm run dev      # aperçu en direct sur http://localhost:5173
 npm run build    # reconstruit docs/index.html
 ```
 
-Les textes sont dans `src/` :
+Les textes et les listes sont séparés du code, dans `src/contenu/` :
 
 | Fichier | Contenu |
 |---|---|
-| `src/App.jsx` | Accueil, équipe, navigation, pied de page |
-| `src/Demarche.jsx` | Frise de comparaison des deux études |
-| `src/Ressources.jsx` | Liste des ressources et questions du quiz |
-| `src/Cas1.jsx` | Étude de cas 1 et ses graphiques |
-| `src/Cas2.jsx` | Étude de cas 2 et ses graphiques |
-| `src/styles.css` | Mise en page (police Times New Roman) |
+| `src/contenu/ressources.js` | Ressources des trois thèmes |
+| `src/contenu/quiz.js` | Questions du quiz |
+| `src/contenu/demarche.js` | Frise « Deux études, une même démarche » |
+| `src/contenu/equipe.js` | Les deux groupes de l'équipe |
+| `src/contenu/liens.js` | Dépôts, vidéo et rapports des deux études |
+
+Les sections sont dans `src/sections/` (accueil, ressources, cas1, cas2), un fichier par graphique interactif.
 
 ## D'où viennent les chiffres
 
-Le portfolio ne recalcule rien : les graphiques lisent `src/data/cas1.json` et `src/data/cas2.json`, extraits des résultats publiés par les deux dépôts. Pour les mettre à jour après une modification d'un des projets :
+Le portfolio ne recalcule rien : les graphiques lisent `src/donnees/cas1.json` et `src/donnees/cas2.json`, extraits des résultats publiés par les deux dépôts. Pour les mettre à jour après une modification d'un des projets :
 
 ```bash
 python scripts/extraire_donnees.py CHEMIN/Projet-SDF CHEMIN/Comparative_Study_of_Bearing_Failure_Prognostic_Methods
@@ -56,9 +57,15 @@ npm run build
 ## Structure
 
 ```
-docs/index.html            portfolio construit (un seul fichier, publié par GitHub Pages)
-src/                       code React
-src/data/                  données des deux études de cas
-src/img/                   deux figures reprises des projets
-scripts/extraire_donnees.py  extraction des données depuis les deux dépôts
+docs/index.html               portfolio construit (un seul fichier, publié par GitHub Pages)
+src/main.jsx, src/App.jsx     point d'entrée ; App assemble seulement les sections
+src/index.css                 styles : thème, styles actuels, utilitaires Tailwind
+src/theme/                    thème bleu (theme.css, couleurs.js), style des graphiques, format fr()
+src/composants/ui/            briques réutilisables (cartes, compteurs, onglets, frise…)
+src/composants/mise-en-page/  navigation, barre de progression, pied de page, retour en haut
+src/sections/                 accueil, ressources, cas1, cas2 et la page cachée #composants
+src/contenu/                  textes et listes
+src/donnees/                  données des deux études de cas
+src/assets/img/               deux figures reprises des projets
+scripts/extraire_donnees.py   extraction des données depuis les deux dépôts
 ```

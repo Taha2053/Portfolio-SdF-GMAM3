@@ -6,7 +6,7 @@ Le portfolio ne recalcule rien : il lit les résultats déjà produits par chaqu
 Usage (depuis la racine du portfolio) :
     python scripts/extraire_donnees.py CHEMIN/Projet-SDF CHEMIN/Comparative_Study_of_Bearing_Failure_Prognostic_Methods
 
-Écrit src/data/cas1.json (turboréacteurs) et src/data/cas2.json (roulements),
+Écrit src/donnees/cas1.json (turboréacteurs) et src/donnees/cas2.json (roulements),
 puis il suffit de relancer « npm run build ».
 """
 import json
@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
-SORTIE = RACINE / "src" / "data"
+SORTIE = RACINE / "src" / "donnees"
 
 
 def lire(p):

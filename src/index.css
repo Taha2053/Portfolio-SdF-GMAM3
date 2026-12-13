@@ -9,4 +9,8 @@
 /* Thème bleu : couleurs, rayons, ombres, police et dégradé d'accent */
 @import "./theme/theme.css";
 
-@import "./styles.css" layer(ancien);
+/* Styles actuels des sections, dans l'ordre de la cascade (remplacés au fil de la refonte) */
+@import "./theme/ancien/base.css" layer(ancien);
+@import "./theme/ancien/mise-en-page.css" layer(ancien);
+@import "./theme/ancien/composants.css" layer(ancien);
+@import "./theme/ancien/graphiques.css" layer(ancien);
