@@ -33,7 +33,7 @@ export function AnneauStat({ valeur, max = 100, libelle, icone: Icone, dec = 0, 
         <div className="absolute inset-0 grid place-items-center text-nuit">
           {Icone
             ? <Icone size={taille * 0.28} strokeWidth={1.6} className="text-roi" aria-hidden="true" />
-            : <span className="text-2xl font-bold tabular-nums"><Compteur valeur={valeur} dec={dec} />{unite && <small className="ml-0.5 text-base font-normal text-doux">{unite}</small>}</span>}
+            : <span className="font-bold tabular-nums" style={{ fontSize: Math.max(15, Math.round(taille * 0.18)) }}><Compteur valeur={valeur} dec={dec} />{unite && <small className="ml-0.5 font-normal text-doux" style={{ fontSize: '0.62em' }}>{unite}</small>}</span>}
         </div>
       </div>
       {libelle && <div className="max-w-[12rem] text-center text-[15px] leading-snug text-doux">{libelle}</div>}

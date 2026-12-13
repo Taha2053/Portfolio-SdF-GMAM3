@@ -44,9 +44,11 @@ export default function App() {
           <Navigation />
           <main>
             <Accueil />
-            <Ressources />
-            <Cas1 />
-            <Cas2 />
+            <div className="conteneur-classique">
+              <Ressources />
+              <Cas1 />
+              <Cas2 />
+            </div>
           </main>
           <PiedDePage />
           <HautDePage />

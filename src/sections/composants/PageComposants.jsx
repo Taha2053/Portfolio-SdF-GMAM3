@@ -11,6 +11,12 @@ import { Onglets } from '../../composants/ui/Onglets.jsx'
 import { Frise } from '../../composants/ui/Frise.jsx'
 import { TitreSection } from '../../composants/ui/TitreSection.jsx'
 import { Logo } from '../../composants/ui/Logo.jsx'
+import { RangeeChiffres } from '../../composants/ui/RangeeChiffres.jsx'
+import { CourbeAnimee } from '../../composants/ui/CourbeAnimee.jsx'
+import { CarteFlottante } from '../../composants/ui/CarteFlottante.jsx'
+import { FondDecoratif } from '../../composants/ui/FondDecoratif.jsx'
+import { THEME } from '../../theme/couleurs.js'
+import { CHIFFRES_HEROS, COMPOSITION_HEROS } from '../../contenu/accueil.js'
 import { ETAPES_DEMARCHE } from '../../contenu/demarche.js'
 import CAS1 from '../../donnees/cas1.json'
 import CAS2 from '../../donnees/cas2.json'
@@ -135,6 +141,37 @@ export default function PageComposants() {
               <Logo taille={56} />
               <Logo taille={88} />
               <span className="flex items-center gap-2.5 text-[19px] font-bold text-nuit"><Logo taille={34} />Portfolio <span className="text-roi">SdF</span> · GMAM 3</span>
+            </div>
+          </Bloc>
+
+          <Bloc nom="RangeeChiffres" description="Chiffres clés séparés par de fins traits verticaux, avec compteurs animés (deux colonnes sur téléphone).">
+            <RangeeChiffres chiffres={CHIFFRES_HEROS} className="max-w-2xl" />
+          </Bloc>
+
+          <Bloc nom="CourbeAnimee" description="Petit graphique SVG dont les courbes se dessinent à l'apparition : ici la fiabilité des turboréacteurs (Weibull et Kaplan-Meier).">
+            <Carte className="max-w-2xl">
+              <CourbeAnimee
+                series={[
+                  { nom: 'Kaplan-Meier (données)', points: COMPOSITION_HEROS.courbe.kaplanMeier, couleur: THEME.nuit, epaisseur: 1.6, escalier: true, pointille: '4 4' },
+                  { nom: 'Weibull à 3 paramètres', points: COMPOSITION_HEROS.courbe.weibull, couleur: THEME.roi, epaisseur: 3 },
+                ]}
+                domaineX={[0, 400]} ticksX={[0, 100, 200, 300, 400]} ticksY={[0, 0.5, 1]} titreX="âge (cycles)" titreY="R(t)"
+                reperes={[{ x: COMPOSITION_HEROS.courbe.mttf, texte: 'MTTF' }]}
+              />
+            </Carte>
+          </Bloc>
+
+          <Bloc nom="CarteFlottante et FondDecoratif" description="Cartes qui apparaissent l'une après l'autre puis flottent de quelques pixels, sur le fond décoratif du héros (taches floues et grille de points).">
+            <div className="relative isolate grid gap-4 overflow-hidden rounded-carte border border-bordure p-6 sm:grid-cols-3 sm:p-10">
+              <FondDecoratif className="-z-10" />
+              {[COMPOSITION_HEROS.mttf, COMPOSITION_HEROS.rmseWiener].map((c, i) => (
+                <CarteFlottante key={c.libelle} delai={0.2 + i * 0.4} periode={6 + i}>
+                  <Carte className="px-4 py-3"><div className="text-[14px] text-doux">{c.libelle}</div><div className="text-[26px] font-bold text-nuit tabular-nums"><Compteur valeur={c.valeur} dec={c.dec} /> <small className="text-[15px] font-normal text-doux">{c.unite}</small></div></Carte>
+                </CarteFlottante>
+              ))}
+              <CarteFlottante delai={1} periode={8}>
+                <Carte className="flex items-center gap-3 px-4 py-3"><AnneauStat valeur={COMPOSITION_HEROS.disponibilite.valeur} dec={2} taille={74} epaisseur={7} /><div className="text-[14px] text-doux">{COMPOSITION_HEROS.disponibilite.libelle}</div></Carte>
+              </CarteFlottante>
             </div>
           </Bloc>
 

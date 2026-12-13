@@ -1,0 +1,48 @@
+import CAS1 from '../donnees/cas1.json'
+import CAS2 from '../donnees/cas2.json'
+import { RESSOURCES } from './ressources.js'
+
+// Textes et chiffres de l'accueil.
+// Les chiffres sont lus dans les données des deux études ; ceux qui n'y figurent pas sont définis ici.
+
+// Jeu NASA C-MAPSS FD001 : 100 moteurs suivis jusqu'à la panne et 100 encore en service (absent des données extraites)
+export const NB_TURBOREACTEURS = 200
+// Banc PRONOSTIA : un roulement par durée de la courbe de Kaplan-Meier
+export const NB_ROULEMENTS = CAS2.km.t.length
+// Modèles de RUL comparés sur les moteurs : LSTM et modèle bayésien
+const MODELES_RUL_CAS1 = ['lstm', 'deg'].filter((k) => k in CAS1.metrics)
+// Politiques de maintenance comparées (la décision parfaite n'est qu'une borne de référence)
+const POLITIQUES = CAS1.politiques.filter((p) => p.politique !== 'parfaite')
+
+export const HEROS = {
+  badge: 'ENSIT · GMAM 3 · 2026–2027',
+  titre: 'La sûreté de fonctionnement, de la donnée à la décision',
+  motCle: 'de la donnée à la décision',
+  intro: 'Deux études de maintenance prédictive, sur une flotte de turboréacteurs et sur des roulements réels, et des ressources pour découvrir l’analyse des risques, la prévention des risques et la fiabilité humaine.',
+  boutons: [
+    { texte: 'Explorer les études', href: '#cas1' },
+    { texte: 'Voir les ressources', href: '#ressources' },
+  ],
+}
+
+export const CHIFFRES_HEROS = [
+  { valeur: NB_TURBOREACTEURS + NB_ROULEMENTS, libelle: 'équipements étudiés', note: `${NB_TURBOREACTEURS} turboréacteurs et ${NB_ROULEMENTS} roulements` },
+  { valeur: MODELES_RUL_CAS1.length + CAS2.metriques.length, libelle: 'modèles de RUL comparés', note: `${MODELES_RUL_CAS1.length} sur les moteurs, ${CAS2.metriques.length} sur les roulements` },
+  { valeur: POLITIQUES.length, libelle: 'politiques de maintenance', note: 'comparées sur les moteurs de test' },
+  { valeur: RESSOURCES.length, libelle: 'ressources', note: 'sites, vidéos, logiciels, lectures' },
+]
+
+// Composition animée du héros : courbe de fiabilité des turboréacteurs et cartes flottantes
+const WIENER = CAS2.metriques.find((m) => m.modele === 'Wiener')
+export const COMPOSITION_HEROS = {
+  courbe: {
+    titre: 'Fiabilité de la flotte de turboréacteurs',
+    weibull: CAS1.courbes.map((p) => [p.t, p.w3]),
+    kaplanMeier: CAS1.km.map((p) => [p.t, p.R]),
+    beta: CAS1.w3.beta,
+    mttf: CAS1.mttf,
+  },
+  mttf: { valeur: CAS1.mttf, dec: 1, unite: 'cycles', libelle: 'MTTF des turboréacteurs' },
+  rmseWiener: { valeur: WIENER.rmse_min, dec: 1, unite: 'min', libelle: 'RMSE du Wiener, roulements' },
+  disponibilite: { valeur: CAS1.dispo.A * 100, dec: 2, libelle: 'Disponibilité intrinsèque des turboréacteurs' },
+}

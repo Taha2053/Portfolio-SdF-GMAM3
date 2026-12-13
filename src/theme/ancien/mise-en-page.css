@@ -1,6 +1,7 @@
 /* Mise en page : conteneur, en-tête, sections, grilles, pied de page et adaptation aux écrans */
 
-main { max-width: 1180px; margin: 0 auto; padding: calc(var(--nav) + 40px) 24px 40px; }
+/* Conteneur des sections pas encore refaites (Ressources, études de cas) */
+.conteneur-classique { max-width: 1180px; margin: 0 auto; padding: 56px 24px 40px; }
 
 
 /* En-tête */
@@ -45,6 +46,6 @@ footer { border-top: 1px solid var(--ligne); color: var(--doux); font-size: 16px
 }
 @media (max-width: 640px) {
   body { font-size: 17px; }
-  main { padding-left: 16px; padding-right: 16px; }
+  .conteneur-classique { padding-left: 16px; padding-right: 16px; }
   .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); }
 }
