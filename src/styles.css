@@ -268,3 +268,9 @@ footer .liens-pied { display: flex; justify-content: center; flex-wrap: wrap; ga
   .equipe { grid-template-columns: minmax(0, 1fr); }
   .demarche { padding: 16px; }
 }
+
+.video .miniature { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video .vignette::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,16,30,.05) 40%, rgba(10,16,30,.7)); }
+.video .vignette .lecture, .video .vignette .titre-v { z-index: 1; }
+.video .vignette .lecture { background: rgba(20,33,61,.72); position: relative; }
+.video .vignette .titre-v { text-shadow: 0 1px 3px rgba(0,0,0,.6); color: #fff; }
