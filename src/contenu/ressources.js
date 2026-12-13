@@ -53,3 +53,19 @@ export const RESSOURCES = [
   { th: 'humaine', ty: 'lecture', niveau: 'Découverte', genre: 'Première lecture', titre: 'THERP', d: "La méthode historique d'estimation des probabilités d'erreur humaine, venue du nucléaire.", url: 'https://en.wikipedia.org/wiki/Technique_for_human_error-rate_prediction', src: 'en.wikipedia.org' },
   { th: 'humaine', ty: 'lecture', niveau: 'Découverte', genre: 'Première lecture', titre: 'Swiss cheese model', d: 'Origine du modèle, défaillances actives et conditions latentes.', url: 'https://en.wikipedia.org/wiki/Swiss_cheese_model', src: 'en.wikipedia.org' },
 ]
+
+// En-tête de la section
+export const EN_TETE_RESSOURCES = {
+  surtitre: 'Section 1',
+  titre: 'Ressources & Références',
+  motCle: 'Références',
+  intro: 'Des points d’entrée pour découvrir l’analyse des risques, la prévention des risques et la fiabilité humaine : sites de référence, vidéos courtes, logiciels et premières lectures.',
+}
+
+// Phrase d'accroche de chaque thème (cartes de thème)
+export const ACCROCHES = {
+  analyse: 'Repérer ce qui peut mal tourner : AMDEC, arbres de défaillances, nœud papillon et retours d’accidents.',
+  prevention: 'Agir avant l’accident : principes généraux, document unique, normes et protection collective.',
+  humaine: 'Comprendre l’erreur humaine et les barrières imparfaites, du modèle de Reason aux méthodes d’évaluation.',
+  tous: 'Toutes les ressources des trois thèmes réunies.',
+}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Activity, ArrowLeft, ArrowRight, BookOpen, Cog, Download, Gauge, Plane, RotateCcw, ShieldCheck, Timer } from 'lucide-react'
+import { Activity, ArrowLeft, ArrowRight, BookOpen, Cog, Download, Gauge, HeartHandshake, LayoutGrid, Plane, RotateCcw, SearchCheck, ShieldCheck, Timer } from 'lucide-react'
 import { Apparition } from '../../composants/ui/Apparition.jsx'
 import { Compteur } from '../../composants/ui/Compteur.jsx'
 import { AnneauStat } from '../../composants/ui/AnneauStat.jsx'
@@ -24,6 +24,7 @@ import { CHIFFRES_HEROS, COMPOSITION_HEROS, SOMMAIRE } from '../../contenu/accue
 import { ETAPES_DEMARCHE } from '../../contenu/demarche.js'
 import CAS1 from '../../donnees/cas1.json'
 import CAS2 from '../../donnees/cas2.json'
+import { CarteTheme } from '../../composants/ui/CarteTheme.jsx'
 
 // Page cachée « #composants » : vitrine de chaque composant de base, avec des valeurs
 // tirées des deux études de cas. Elle ne fait pas partie du portfolio.
@@ -200,6 +201,10 @@ export default function PageComposants() {
             </div>
           </Bloc>
 
+          <Bloc nom="CarteTheme" description="Carte de thème sélectionnable (bouton) : icône, titre, accroche et compteur. La carte active a une bordure en dégradé et s'élève ; variante « compacte » sur une ligne.">
+            <CartesThemeDemo />
+          </Bloc>
+
           <Bloc nom="Onglets" description="L'indicateur glisse d'un onglet à l'autre. Au clavier : flèches gauche et droite.">
             <Onglets label="Démonstration des onglets" onglets={ONGLETS} actif={onglet} onChange={setOnglet} />
             <p className="mt-4 text-doux">Onglet actif : <b className="text-nuit">{ONGLETS.find(([c]) => c === onglet)[1]}</b></p>
@@ -217,6 +222,18 @@ export default function PageComposants() {
           </Bloc>
         </div>
       </div>
+    </div>
+  )
+}
+
+// Démonstration de CarteTheme : un clic change la carte active
+function CartesThemeDemo() {
+  const [actif, setActif] = useState('a')
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      <CarteTheme icone={SearchCheck} titre="Analyse des risques" accroche="Carte de thème, état actif au clic." nombre={14} actif={actif === 'a'} onClick={() => setActif('a')} />
+      <CarteTheme icone={HeartHandshake} titre="Fiabilité humaine" accroche="Même carte, état inactif." nombre={11} actif={actif === 'b'} onClick={() => setActif('b')} />
+      <CarteTheme compacte className="md:col-span-2" icone={LayoutGrid} titre="Tous les thèmes" accroche="Variante compacte, sur une ligne." nombre={36} actif={actif === 'c'} onClick={() => setActif('c')} />
     </div>
   )
 }

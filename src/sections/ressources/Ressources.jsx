@@ -1,7 +1,10 @@
 import { useMemo, useState } from 'react'
+import { HeartHandshake, LayoutGrid, SearchCheck, ShieldCheck } from 'lucide-react'
 import { Apparait } from '../../composants/ui/Apparait.jsx'
-import { OngletsClassiques as Onglets } from '../../composants/ui/OngletsClassiques.jsx'
-import { THEMES, TYPES, RESSOURCES as R } from '../../contenu/ressources.js'
+import { Apparition } from '../../composants/ui/Apparition.jsx'
+import { TitreSection } from '../../composants/ui/TitreSection.jsx'
+import { CarteTheme } from '../../composants/ui/CarteTheme.jsx'
+import { THEMES, TYPES, RESSOURCES as R, EN_TETE_RESSOURCES as T, ACCROCHES } from '../../contenu/ressources.js'
 import Quiz from './Quiz.jsx'
 
 const sansAccent = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -34,8 +37,7 @@ function Carte({ r }) {
 }
 
 // Recherche par mot-clé, filtres par type et cartes de ressources
-function ListeRessources() {
-  const [theme, setTheme] = useState('analyse')
+function ListeRessources({ theme }) {
   const [types, setTypes] = useState(new Set(TYPES.map((t) => t[0])))
   const [q, setQ] = useState('')
   const liste = useMemo(() => {
@@ -46,7 +48,6 @@ function ListeRessources() {
 
   return (
     <>
-      <Onglets label="Thèmes des ressources" onglets={THEMES} actif={theme} onChange={setTheme} />
       <div className="carte">
         <div className="barre-outils">
           <input className="recherche" type="search" placeholder="Rechercher une ressource (ex. AMDEC, INRS, Reason)" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Rechercher une ressource" />
@@ -75,20 +76,43 @@ function ListeRessources() {
   )
 }
 
+// Icône de chaque thème
+const ICONES_THEMES = { analyse: SearchCheck, prevention: ShieldCheck, humaine: HeartHandshake, tous: LayoutGrid }
+const nombreDuTheme = (th) => (th === 'tous' ? R.length : R.filter((r) => r.th === th).length)
+
+// Trois grandes cartes de thème, et l'option « Tous les thèmes »
+function ChoixTheme({ theme, onChange }) {
+  const [principaux, tous] = [THEMES.filter(([id]) => id !== 'tous'), THEMES.find(([id]) => id === 'tous')]
+  return (
+    <div role="group" aria-label="Thème des ressources" className="mt-10">
+      <Apparition className="grid gap-4 md:grid-cols-3" classeEnfant="h-full">
+        {principaux.map(([id, nom]) => (
+          <CarteTheme key={id} icone={ICONES_THEMES[id]} titre={nom} accroche={ACCROCHES[id]} nombre={nombreDuTheme(id)} actif={theme === id} onClick={() => onChange(id)} />
+        ))}
+      </Apparition>
+      <Apparition className="mt-4">
+        <CarteTheme compacte icone={ICONES_THEMES.tous} titre={tous[1]} accroche={ACCROCHES.tous} nombre={nombreDuTheme('tous')} actif={theme === 'tous'} onClick={() => onChange('tous')} />
+      </Apparition>
+    </div>
+  )
+}
+
 // Section 1 : Ressources & Références, puis le quiz
 export default function Ressources() {
+  const [theme, setTheme] = useState('analyse')
   return (
-    <section className="bloc" id="ressources">
-      <Apparait className="tete">
-        <div className="num">Section 1</div>
-        <h2>Ressources &amp; Références</h2>
-        <p>Des points d'entrée pour découvrir chaque thème : sites de référence, vidéos courtes, logiciels et premières lectures. Cherchez par mot-clé ou filtrez par type.</p>
-      </Apparait>
-      <Apparait><ListeRessources /></Apparait>
-      <Apparait>
-        <h3 className="sous" style={{ marginTop: 36 }}>Testez-vous</h3>
-        <Quiz />
-      </Apparait>
+    <section id="ressources" className="mx-auto max-w-[1180px] px-4 py-14 sm:px-6 sm:py-16">
+      <Apparition>
+        <TitreSection surtitre={T.surtitre} titre={T.titre} motCle={T.motCle} degrade intro={T.intro} />
+      </Apparition>
+      <ChoixTheme theme={theme} onChange={setTheme} />
+      <div className="mt-6">
+        <Apparait><ListeRessources theme={theme} /></Apparait>
+        <Apparait>
+          <h3 className="sous" style={{ marginTop: 36 }}>Testez-vous</h3>
+          <Quiz />
+        </Apparait>
+      </div>
     </section>
   )
 }
