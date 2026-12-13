@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Apparait } from '../../composants/ui/Apparait.jsx'
-import { Onglets } from '../../composants/ui/Onglets.jsx'
+import { OngletsClassiques as Onglets } from '../../composants/ui/OngletsClassiques.jsx'
 import { Kpi } from '../../composants/ui/Kpi.jsx'
 import { Figure } from '../../composants/ui/Figure.jsx'
 import { Etapes } from '../../composants/ui/Etapes.jsx'

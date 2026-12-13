@@ -1,0 +1,150 @@
+import { useState } from 'react'
+import { Activity, ArrowLeft, ArrowRight, Download, Gauge, RotateCcw, ShieldCheck, Timer } from 'lucide-react'
+import { Apparition } from '../../composants/ui/Apparition.jsx'
+import { Compteur } from '../../composants/ui/Compteur.jsx'
+import { AnneauStat } from '../../composants/ui/AnneauStat.jsx'
+import { CarteStat } from '../../composants/ui/CarteStat.jsx'
+import { Carte } from '../../composants/ui/Carte.jsx'
+import { Bouton } from '../../composants/ui/Bouton.jsx'
+import { Badge } from '../../composants/ui/Badge.jsx'
+import { Onglets } from '../../composants/ui/Onglets.jsx'
+import { Frise } from '../../composants/ui/Frise.jsx'
+import { TitreSection } from '../../composants/ui/TitreSection.jsx'
+import { ETAPES_DEMARCHE } from '../../contenu/demarche.js'
+import CAS1 from '../../donnees/cas1.json'
+import CAS2 from '../../donnees/cas2.json'
+
+// Page cachée « #composants » : vitrine de chaque composant de base, avec des valeurs
+// tirées des deux études de cas. Elle ne fait pas partie du portfolio.
+
+function Bloc({ nom, description, children }) {
+  return (
+    <section className="border-t border-bordure py-10">
+      <h2 className="m-0 text-[26px] font-bold text-nuit">{nom}</h2>
+      <p className="mt-1 mb-6 max-w-2xl text-[17px] text-doux">{description}</p>
+      {children}
+    </section>
+  )
+}
+
+const ONGLETS = [['contexte', 'Contexte'], ['methode', 'Méthodologie'], ['resultats', 'Résultats'], ['conclusions', 'Conclusions']]
+
+export default function PageComposants() {
+  const [rejouer, setRejouer] = useState(0)
+  const [onglet, setOnglet] = useState('contexte')
+  const [etape, setEtape] = useState(0)
+  const wiener = CAS2.metriques.find((m) => m.modele === 'Wiener')
+  return (
+    <div className="min-h-screen bg-fond font-sans text-texte">
+      <div className="mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+          <Bouton variante="lien" href="#accueil" icone={ArrowLeft}>Retour au portfolio</Bouton>
+          <Bouton variante="secondaire" icone={RotateCcw} onClick={() => setRejouer((k) => k + 1)}>Rejouer les animations</Bouton>
+        </div>
+
+        <div key={rejouer}>
+          <TitreSection surtitre="Système de design" titre="Les composants du portfolio" motCle="composants" degrade
+            intro="Chaque brique de la future refonte, présentée seule. Les valeurs viennent des fichiers de données des deux études de cas." />
+
+          <Bloc nom="Couleurs du thème" description="Bleu nuit pour les titres, bleu roi comme couleur principale, bleu clair pour les fonds de cartes, dégradé d'accent et couleurs d'état.">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+              {[['bg-nuit', 'Nuit', '#0b1f4d'], ['bg-roi', 'Roi', '#1d4ed8'], ['bg-ciel', 'Ciel', '#eaf1ff'], ['fond-degrade', 'Dégradé', 'roi → indigo'],
+                ['bg-fond', 'Fond', '#f6f8fc'], ['bg-bon', 'Bon', '#15803d'], ['bg-surveillance', 'Surveillance', '#c2410c'], ['bg-critique', 'Critique', '#b91c1c']].map(([c, nom, code]) => (
+                <div key={nom}>
+                  <div className={`h-16 rounded-bloc border border-bordure ${c}`} />
+                  <div className="mt-1.5 text-[15px] text-nuit">{nom}</div>
+                  <div className="text-[13px] text-doux">{code}</div>
+                </div>
+              ))}
+            </div>
+          </Bloc>
+
+          <Bloc nom="TitreSection" description="Petit surtitre, grand titre avec un mot mis en valeur (bleu ou dégradé) et une phrase d'introduction.">
+            <div className="grid gap-10 lg:grid-cols-2">
+              <TitreSection surtitre="Section 2" titre="Maintenance prédictive des turboréacteurs" motCle="prédictive"
+                intro="Mot clé en bleu roi." />
+              <TitreSection surtitre="Section 3" titre="Pronostic de défaillance des roulements" motCle="Pronostic" degrade
+                intro="Mot clé en dégradé, à garder pour les titres clés." />
+            </div>
+          </Bloc>
+
+          <Bloc nom="Apparition" description="Les blocs glissent vers le haut quand ils entrent à l'écran, l'un après l'autre. Faites défiler ou cliquez sur « Rejouer les animations ».">
+            <Apparition className="grid gap-4 sm:grid-cols-3">
+              {['Fiabilité', 'Santé et détection', 'Durée de vie résiduelle'].map((t, i) => (
+                <Carte key={t} className="h-full"><div className="text-[15px] text-doux">Bloc {i + 1}</div><div className="text-[20px] text-nuit">{t}</div></Carte>
+              ))}
+            </Apparition>
+          </Bloc>
+
+          <Bloc nom="Compteur" description="Compte jusqu'à sa valeur à l'apparition, au format français.">
+            <div className="flex flex-wrap gap-x-12 gap-y-4 text-[40px] font-bold text-nuit tabular-nums">
+              <span><Compteur valeur={CAS1.mttf} dec={1} /> <small className="text-lg font-normal text-doux">cycles (MTTF)</small></span>
+              <span><Compteur valeur={33727} dec={0} /> <small className="text-lg font-normal text-doux">cycles mesurés</small></span>
+            </div>
+          </Bloc>
+
+          <Bloc nom="AnneauStat" description="Anneau de progression animé, avec un chiffre ou une icône au centre et un libellé dessous.">
+            <div className="flex flex-wrap justify-center gap-10 sm:justify-start">
+              <AnneauStat valeur={CAS1.dispo.A * 100} dec={1} libelle="Disponibilité intrinsèque de la flotte (étude 1)" />
+              <AnneauStat valeur={CAS2.couverture.moyenne * 100} couleur="surveillance" libelle="Couverture de l'intervalle à 90 % du Wiener (étude 2)" />
+              <AnneauStat valeur={64.9} icone={ShieldCheck} couleur="bon" libelle="Baisse du coût avec la règle LSTM : 65 %" />
+            </div>
+          </Bloc>
+
+          <Bloc nom="CarteStat" description="Icône, grand chiffre, libellé et petite note.">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <CarteStat icone={Timer} valeur={CAS1.mttf} unite="cycles" libelle="MTTF (Weibull 3P)" note="Étude de cas 1" />
+              <CarteStat icone={Activity} valeur={CAS1.metrics.lstm.rmse} dec={2} unite="cycles" libelle="RMSE du LSTM" note="Étude de cas 1" />
+              <CarteStat icone={Gauge} valeur={CAS2.weibull.beta} dec={2} libelle="Forme de Weibull β" note="Étude de cas 2" />
+              <CarteStat icone={Activity} valeur={wiener.rmse_min} unite="min" libelle="RMSE du Wiener" note="Étude de cas 2" />
+            </div>
+          </Bloc>
+
+          <Bloc nom="Carte" description="Carte blanche arrondie à ombre douce ; variante « verre » (fond flouté) ; effet de survol (légère élévation).">
+            <div className="relative overflow-hidden rounded-carte fond-degrade p-5 sm:p-8">
+              <div className="grid gap-4 sm:grid-cols-3">
+                <Carte><b className="text-nuit">Carte simple</b><p className="mb-0 text-doux">Fond blanc, bordure fine.</p></Carte>
+                <Carte verre><b className="text-nuit">Carte en verre</b><p className="mb-0 text-texte">Fond semi-transparent flouté.</p></Carte>
+                <Carte survol><b className="text-nuit">Carte au survol</b><p className="mb-0 text-doux">Passez la souris dessus.</p></Carte>
+              </div>
+            </div>
+          </Bloc>
+
+          <Bloc nom="Bouton" description="Principal (bleu plein), secondaire (contour) et lien, avec ou sans icône.">
+            <div className="flex flex-wrap items-center gap-3">
+              <Bouton iconeApres={ArrowRight}>Voir les résultats</Bouton>
+              <Bouton variante="secondaire" icone={Download}>Rapport</Bouton>
+              <Bouton variante="lien" iconeApres={ArrowRight}>Lien simple</Bouton>
+              <Bouton disabled>Désactivé</Bouton>
+            </div>
+          </Bloc>
+
+          <Bloc nom="Badge" description="Pastilles d'état, par exemple pour l'état d'un moteur au dernier cycle.">
+            <div className="flex flex-wrap gap-3">
+              <Badge ton="bon">Normal</Badge>
+              <Badge ton="surveillance">Surveillance</Badge>
+              <Badge ton="critique">Critique</Badge>
+              <Badge ton="neutre">Neutre</Badge>
+            </div>
+          </Bloc>
+
+          <Bloc nom="Onglets" description="L'indicateur glisse d'un onglet à l'autre. Au clavier : flèches gauche et droite.">
+            <Onglets label="Démonstration des onglets" onglets={ONGLETS} actif={onglet} onChange={setOnglet} />
+            <p className="mt-4 text-doux">Onglet actif : <b className="text-nuit">{ONGLETS.find(([c]) => c === onglet)[1]}</b></p>
+          </Bloc>
+
+          <Bloc nom="Frise" description="Étapes numérotées reliées par une ligne qui se remplit au fil des étapes.">
+            <Carte>
+              <Frise label="Étapes de la démarche" etapes={ETAPES_DEMARCHE.map((e) => ({ titre: e.nom }))} actif={etape} onChange={setEtape} />
+              <p className="mt-6 mb-0 text-[17px]"><b className="text-nuit">{ETAPES_DEMARCHE[etape].nom}.</b> {ETAPES_DEMARCHE[etape].lecon}</p>
+              <div className="mt-4 flex justify-between gap-3">
+                <Bouton variante="secondaire" icone={ArrowLeft} disabled={etape === 0} onClick={() => setEtape(etape - 1)}>Précédente</Bouton>
+                <Bouton variante="secondaire" iconeApres={ArrowRight} disabled={etape === ETAPES_DEMARCHE.length - 1} onClick={() => setEtape(etape + 1)}>Suivante</Bouton>
+              </div>
+            </Carte>
+          </Bloc>
+        </div>
+      </div>
+    </div>
+  )
+}

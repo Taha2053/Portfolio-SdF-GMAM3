@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Apparait } from '../../composants/ui/Apparait.jsx'
-import { Onglets } from '../../composants/ui/Onglets.jsx'
+import { OngletsClassiques as Onglets } from '../../composants/ui/OngletsClassiques.jsx'
 import { THEMES, TYPES, RESSOURCES as R } from '../../contenu/ressources.js'
 import Quiz from './Quiz.jsx'
 

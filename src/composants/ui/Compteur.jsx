@@ -1,26 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
+import { animate, useInView, useReducedMotion } from 'motion/react'
 import { fr } from '../../theme/format.js'
 
-// Compteur animé de 0 à la valeur, déclenché à l'apparition
-export function Compteur({ valeur, dec = 1, duree = 1100 }) {
+// Nombre qui compte de 0 jusqu'à sa valeur quand il apparaît à l'écran,
+// au format français (206,3 ; 33 727).
+export function Compteur({ valeur, dec = 1, duree = 1.1 }) {
   const ref = useRef(null)
+  const vu = useInView(ref, { once: true, amount: 0.3 })
+  const reduit = useReducedMotion()
   const [v, setV] = useState(0)
   useEffect(() => {
-    const el = ref.current
-    let raf, depart
-    const lancer = () => {
-      const pas = (t) => {
-        if (!depart) depart = t
-        const k = Math.min(1, (t - depart) / duree)
-        setV(valeur * (1 - Math.pow(1 - k, 3)))
-        if (k < 1) raf = requestAnimationFrame(pas)
-      }
-      raf = requestAnimationFrame(pas)
-    }
-    if (!el || !('IntersectionObserver' in window)) { setV(valeur); return }
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { lancer(); obs.disconnect() } }, { threshold: 0.3 })
-    obs.observe(el)
-    return () => { obs.disconnect(); cancelAnimationFrame(raf) }
-  }, [valeur, dec, duree])
+    if (!vu) return
+    if (reduit) { setV(valeur); return }
+    const controle = animate(0, valeur, { duration: duree, ease: [0.33, 1, 0.68, 1], onUpdate: setV })
+    return () => controle.stop()
+  }, [vu, reduit, valeur, duree])
   return <span ref={ref}>{fr(v, dec)}</span>
 }
