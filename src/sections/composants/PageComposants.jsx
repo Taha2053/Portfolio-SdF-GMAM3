@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Activity, ArrowLeft, ArrowRight, BookOpen, Cog, Download, Gauge, HeartHandshake, LayoutGrid, Plane, RotateCcw, SearchCheck, ShieldCheck, Timer } from 'lucide-react'
+import { Activity, ArrowLeft, ArrowRight, BookOpen, CirclePlay, Cog, Download, Gauge, Globe, HeartHandshake, LayoutGrid, Plane, RotateCcw, SearchCheck, ShieldCheck, Timer, Wrench } from 'lucide-react'
 import { Apparition } from '../../composants/ui/Apparition.jsx'
 import { Compteur } from '../../composants/ui/Compteur.jsx'
 import { AnneauStat } from '../../composants/ui/AnneauStat.jsx'
@@ -25,6 +25,8 @@ import { ETAPES_DEMARCHE } from '../../contenu/demarche.js'
 import CAS1 from '../../donnees/cas1.json'
 import CAS2 from '../../donnees/cas2.json'
 import { CarteTheme } from '../../composants/ui/CarteTheme.jsx'
+import { ChampRecherche } from '../../composants/ui/ChampRecherche.jsx'
+import { Pastille } from '../../composants/ui/Pastille.jsx'
 
 // Page cachée « #composants » : vitrine de chaque composant de base, avec des valeurs
 // tirées des deux études de cas. Elle ne fait pas partie du portfolio.
@@ -205,6 +207,10 @@ export default function PageComposants() {
             <CartesThemeDemo />
           </Bloc>
 
+          <Bloc nom="ChampRecherche et Pastille" description="Champ de recherche avec loupe, bouton pour effacer, Échap et raccourci « / » ; pastilles de filtre à bascule avec icône et nombre.">
+            <RechercheDemo />
+          </Bloc>
+
           <Bloc nom="Onglets" description="L'indicateur glisse d'un onglet à l'autre. Au clavier : flèches gauche et droite.">
             <Onglets label="Démonstration des onglets" onglets={ONGLETS} actif={onglet} onChange={setOnglet} />
             <p className="mt-4 text-doux">Onglet actif : <b className="text-nuit">{ONGLETS.find(([c]) => c === onglet)[1]}</b></p>
@@ -234,6 +240,23 @@ function CartesThemeDemo() {
       <CarteTheme icone={SearchCheck} titre="Analyse des risques" accroche="Carte de thème, état actif au clic." nombre={14} actif={actif === 'a'} onClick={() => setActif('a')} />
       <CarteTheme icone={HeartHandshake} titre="Fiabilité humaine" accroche="Même carte, état inactif." nombre={11} actif={actif === 'b'} onClick={() => setActif('b')} />
       <CarteTheme compacte className="md:col-span-2" icone={LayoutGrid} titre="Tous les thèmes" accroche="Variante compacte, sur une ligne." nombre={36} actif={actif === 'c'} onClick={() => setActif('c')} />
+    </div>
+  )
+}
+
+// Démonstration de ChampRecherche et Pastille (le raccourci « / » est réservé à la vraie section)
+function RechercheDemo() {
+  const [q, setQ] = useState('')
+  const [actifs, setActifs] = useState(new Set(['site', 'video']))
+  const basculer = (k) => setActifs((s) => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n })
+  return (
+    <div className="max-w-2xl">
+      <ChampRecherche valeur={q} onChange={setQ} raccourci={false} label="Champ de démonstration" placeholder="Tapez un mot, puis Échap pour effacer" />
+      <div className="mt-4 flex flex-wrap gap-2">
+        {[['site', 'Sites et liens', Globe, 12], ['video', 'Vidéos', CirclePlay, 6], ['logiciel', 'Logiciels et outils', Wrench, 9]].map(([k, nom, Icone, n]) => (
+          <Pastille key={k} icone={Icone} nombre={n} actif={actifs.has(k)} onClick={() => basculer(k)}>{nom}</Pastille>
+        ))}
+      </div>
     </div>
   )
 }
