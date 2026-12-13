@@ -114,7 +114,7 @@ function FenetreVideo({ video, onFermer }) {
         <div className="aspect-video w-full bg-nuit">
           <iframe
             className="block size-full border-0"
-            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
+            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&hl=fr&cc_lang_pref=fr`}
             title={video.titre}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
