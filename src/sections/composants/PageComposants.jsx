@@ -16,6 +16,8 @@ import { CourbeAnimee } from '../../composants/ui/CourbeAnimee.jsx'
 import { CarteFlottante } from '../../composants/ui/CarteFlottante.jsx'
 import { FondDecoratif } from '../../composants/ui/FondDecoratif.jsx'
 import { CarteLien } from '../../composants/ui/CarteLien.jsx'
+import { Avatar } from '../../composants/ui/Avatar.jsx'
+import { GROUPES } from '../../contenu/equipe.js'
 import { THEME } from '../../theme/couleurs.js'
 import { CHIFFRES_HEROS, COMPOSITION_HEROS, SOMMAIRE } from '../../contenu/accueil.js'
 import { ETAPES_DEMARCHE } from '../../contenu/demarche.js'
@@ -179,6 +181,12 @@ export default function PageComposants() {
           <Bloc nom="CarteLien" description="Grande carte entièrement cliquable : numéro en dégradé, icône, titre, phrase et flèche qui glisse au survol (sommaire de l'accueil).">
             <div className="grid gap-4 md:grid-cols-3">
               {SOMMAIRE.map((s, i) => <CarteLien key={s.href} {...s} icone={[BookOpen, Plane, Cog][i]} />)}
+            </div>
+          </Bloc>
+
+          <Bloc nom="Avatar" description="Avatar rond à initiales sur le dégradé bleu, pour les cartes de l'équipe.">
+            <div className="flex flex-wrap items-center gap-5">
+              {GROUPES.flatMap((g) => g.membres).map((m, i) => <Avatar key={m} nom={m} taille={[40, 48, 60, 72, 60][i % 5]} />)}
             </div>
           </Bloc>
 

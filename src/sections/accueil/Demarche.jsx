@@ -58,7 +58,7 @@ export default function Demarche() {
   const IconeEtape = ICONES[i] ?? Lightbulb
 
   return (
-    <section className="mx-auto max-w-[1180px] px-4 py-20 sm:px-6" aria-labelledby="titre-demarche">
+    <section className="mx-auto max-w-[1180px] px-4 py-14 sm:px-6 sm:py-16" aria-labelledby="titre-demarche">
       <Apparition>
         <TitreSection surtitre={T.surtitre} titre={T.titre} motCle={T.motCle} intro={T.intro} />
       </Apparition>

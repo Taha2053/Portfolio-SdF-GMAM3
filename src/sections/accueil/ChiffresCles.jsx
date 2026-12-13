@@ -8,7 +8,7 @@ import { ANNEAUX, EN_TETE_ANNEAUX as T } from '../../contenu/accueil.js'
 // Quatre chiffres clés en anneaux animés, avec l'étude concernée
 export default function ChiffresCles() {
   return (
-    <section className="mx-auto max-w-[1180px] px-4 py-20 sm:px-6" aria-label={T.titre}>
+    <section className="mx-auto max-w-[1180px] px-4 py-14 sm:px-6 sm:py-16" aria-label={T.titre}>
       <Apparition>
         <TitreSection surtitre={T.surtitre} titre={T.titre} motCle={T.motCle} degrade intro={T.intro} />
       </Apparition>

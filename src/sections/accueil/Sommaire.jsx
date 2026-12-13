@@ -10,7 +10,7 @@ const ICONES = { '#ressources': BookOpen, '#cas1': Plane, '#cas2': Cog }
 // Sommaire : trois grandes cartes numérotées, entièrement cliquables
 export default function Sommaire() {
   return (
-    <nav className="mx-auto max-w-[1180px] px-4 py-20 sm:px-6" aria-label="Sommaire">
+    <nav className="mx-auto max-w-[1180px] px-4 py-14 sm:px-6 sm:py-16" aria-label="Sommaire">
       <Apparition>
         <TitreSection surtitre={T.surtitre} titre={T.titre} motCle={T.motCle} />
       </Apparition>
