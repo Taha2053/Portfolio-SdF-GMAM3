@@ -45,8 +45,8 @@ export default function App() {
           <main>
             <Accueil />
             <Ressources />
+            <Cas1 />
             <div className="conteneur-classique">
-              <Cas1 />
               <Cas2 />
             </div>
           </main>

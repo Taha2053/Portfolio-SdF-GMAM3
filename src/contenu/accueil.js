@@ -1,12 +1,13 @@
 import CAS1 from '../donnees/cas1.json'
 import CAS2 from '../donnees/cas2.json'
 import { RESSOURCES } from './ressources.js'
+import { NB_MOTEURS } from './cas1.js'
 
 // Textes et chiffres de l'accueil.
 // Les chiffres sont lus dans les données des deux études ; ceux qui n'y figurent pas sont définis ici.
 
-// Jeu NASA C-MAPSS FD001 : 100 moteurs suivis jusqu'à la panne et 100 encore en service (absent des données extraites)
-export const NB_TURBOREACTEURS = 200
+// Jeu NASA C-MAPSS FD001 : nombre de moteurs défini avec les textes de l'étude de cas 1
+export const NB_TURBOREACTEURS = NB_MOTEURS
 // Banc PRONOSTIA : un roulement par durée de la courbe de Kaplan-Meier
 export const NB_ROULEMENTS = CAS2.km.t.length
 // Modèles de RUL comparés sur les moteurs : LSTM et modèle bayésien

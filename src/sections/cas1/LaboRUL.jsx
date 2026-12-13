@@ -1,80 +1,103 @@
 import { useMemo, useState } from 'react'
+import { Plane, Shuffle, TriangleAlert } from 'lucide-react'
 import { ResponsiveContainer, LineChart, Line, ScatterChart, Scatter, ZAxis, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ReferenceLine } from 'recharts'
-import { Bulle } from '../../composants/ui/Bulle.jsx'
+import { CarteLabo } from '../../composants/ui/CarteLabo.jsx'
+import { Selecteur } from '../../composants/ui/Selecteur.jsx'
+import { Bouton } from '../../composants/ui/Bouton.jsx'
+import { Pastille } from '../../composants/ui/Pastille.jsx'
+import { Badge } from '../../composants/ui/Badge.jsx'
+import { CarteStat } from '../../composants/ui/CarteStat.jsx'
+import { GraphiqueVisible } from '../../composants/ui/GraphiqueVisible.jsx'
+import { Bulle, CadreBulle } from '../../composants/ui/Bulle.jsx'
 import { fr } from '../../theme/format.js'
-import { police, COULEURS as C } from '../../theme/graphiques.js'
+import { police, AXE, GRILLE, LEGENDE, COULEURS as C } from '../../theme/graphiques.js'
+import { LABOS_CAS1, SEUIL_CRITIQUE } from '../../contenu/cas1.js'
 import D from '../../donnees/cas1.json'
 
-const ETAT_COUL = { Critique: C.rouge, Surveillance: C.ambre, Normal: C.vert }
+const L = LABOS_CAS1.rul
+const TON_ETAT = { Critique: 'critique', Surveillance: 'surveillance', Normal: 'bon' }
+const OPTIONS = D.table.map((r) => [String(r.unit), `Moteur ${r.unit} · ${r.state}`])
+const CRITIQUES = D.table.filter((r) => r.state === 'Critique').map((r) => String(r.unit))
+const auHasard = (liste, sauf) => { const l = liste.filter((x) => x !== sauf); return l[Math.floor(Math.random() * l.length)] }
 
-// Suivi d'un moteur de test : RUL réelle, LSTM et modèle bayésien
+// Suivi d'un moteur de test : RUL réelle, LSTM et modèle bayésien, et nuage prédit contre réel
 export default function LaboRUL() {
-  const [m, setM] = useState('31')
+  const [m, setM] = useState(L.moteurDefaut)
   const [modele, setModele] = useState('lstm')
   const ligne = D.table.find((r) => String(r.unit) === m)
   const serie = useMemo(() => D.moteurs[m].s.map(([c, vrai, lstm, deg]) => ({ c, vrai, lstm, deg })), [m])
-  const nuage = D.table.map((r) => ({ vrai: r.true, pred: r[modele], unit: r.unit, etat: r.state }))
-  const critiques = D.table.filter((r) => r.state === 'Critique').map((r) => r.unit)
-  const aleatoire = () => setM(String(1 + Math.floor(Math.random() * 100)))
+  const nuage = D.table.map((r) => ({ vrai: r.true, pred: r[modele], unit: r.unit }))
+  const couleurModele = modele === 'lstm' ? C.accent : C.violet
   return (
-    <div className="labo">
-      <div className="labo-tete">
-        <div><h4>Suivre un moteur</h4><p>Choisissez un moteur de test, ou cliquez sur un point du nuage, pour voir sa durée de vie résiduelle (RUL) prédite à chaque cycle par les deux modèles.</p></div>
-        <div className="commandes">
-          <select className="selecteur" value={m} onChange={(e) => setM(e.target.value)} aria-label="Moteur">
-            {D.table.map((r) => <option key={r.unit} value={r.unit}>Moteur {r.unit} · {r.state}</option>)}
-          </select>
-          <button className="puce petit" onClick={aleatoire}>Au hasard</button>
-          <button className="puce petit" onClick={() => setM(String(critiques[Math.floor(Math.random() * critiques.length)]))}>Un moteur critique</button>
-        </div>
+    <CarteLabo
+      icone={Plane}
+      titre={L.titre}
+      consigne={L.consigne}
+      commandes={(
+        <>
+          <Selecteur label="Moteur de test" valeur={m} onChange={setM} options={OPTIONS} className="w-60 max-w-full" />
+          <Bouton variante="secondaire" icone={Shuffle} onClick={() => setM(auHasard(OPTIONS.map((o) => o[0]), m))} className="py-2!">Au hasard</Bouton>
+          <Bouton variante="secondaire" icone={TriangleAlert} onClick={() => setM(auHasard(CRITIQUES, m))} className="py-2!">Un moteur critique</Bouton>
+        </>
+      )}
+    >
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <span className="text-[18px] font-bold text-nuit">Moteur {ligne.unit}</span>
+        <Badge ton={TON_ETAT[ligne.state]}>{ligne.state}</Badge>
       </div>
-      <div className="grille g2">
-        <div>
-          <div className="graph">
+      <div className="grid gap-6 lg:grid-cols-2">
+        <div className="min-w-0">
+          <GraphiqueVisible label={`RUL du moteur ${m}`} hauteur={320}>
             <ResponsiveContainer>
-              <LineChart data={serie} margin={{ top: 8, right: 12, left: 0, bottom: 4 }}>
-                <CartesianGrid stroke="#eef0f3" />
-                <XAxis dataKey="c" type="number" domain={['dataMin', 'dataMax']} tick={police} label={{ value: 'cycle', position: 'insideBottomRight', offset: -2, style: police }} />
-                <YAxis tick={police} width={40} />
+              <LineChart data={serie} margin={{ top: 10, right: 12, left: -8, bottom: 0 }}>
+                <CartesianGrid {...GRILLE} />
+                <XAxis {...AXE} dataKey="c" type="number" domain={['dataMin', 'dataMax']} label={{ value: 'cycle', position: 'insideBottomRight', offset: -2, style: police }} />
+                <YAxis {...AXE} width={40} />
                 <Tooltip content={<Bulle titre={(l) => `Cycle ${l}`} dec={0} unite=" cycles" />} />
-                <Legend wrapperStyle={police} />
-                <Line dataKey="vrai" name="RUL réelle" stroke={C.encre} strokeWidth={2} dot={false} />
-                <Line dataKey="lstm" name="LSTM" stroke={C.vert} strokeWidth={2} dot={false} connectNulls />
-                <Line dataKey="deg" name="Bayésien" stroke={C.violet} strokeWidth={2} dot={false} connectNulls />
-                <ReferenceLine y={30} stroke={C.rouge} strokeDasharray="4 4" label={{ value: 'seuil critique (30)', position: 'insideTopRight', style: { ...police, fill: C.rouge } }} />
+                <Legend {...LEGENDE} />
+                <Line dataKey="vrai" name="RUL réelle" stroke={C.encre} strokeWidth={2.5} dot={false} animationDuration={900} />
+                <Line dataKey="lstm" name="LSTM" stroke={C.accent} strokeWidth={2.2} dot={false} connectNulls animationDuration={900} />
+                <Line dataKey="deg" name="Bayésien" stroke={C.violet} strokeWidth={2.2} dot={false} connectNulls animationDuration={900} />
+                <ReferenceLine y={SEUIL_CRITIQUE} stroke={C.rouge} strokeDasharray="4 4" label={{ value: `seuil critique (${SEUIL_CRITIQUE})`, position: 'insideTopRight', style: { ...police, fill: C.rouge } }} />
               </LineChart>
             </ResponsiveContainer>
-          </div>
-          <div className="lecture-val">
-            <div><div className="l">État au dernier cycle</div><div className="v" style={{ color: ETAT_COUL[ligne.state] }}>{ligne.state}</div></div>
-            <div><div className="l">RUL réelle</div><div className="v">{ligne.true} cycles</div></div>
-            <div><div className="l">LSTM / bayésien</div><div className="v">{fr(ligne.lstm, 0)} / {fr(ligne.deg, 0)}</div></div>
-          </div>
+          </GraphiqueVisible>
         </div>
-        <div>
-          <div className="commandes" style={{ marginBottom: 6 }}>
-            <button className={`puce petit ${modele === 'lstm' ? 'actif' : ''}`} onClick={() => setModele('lstm')}>LSTM (RMSE {fr(D.metrics.lstm.rmse, 2)})</button>
-            <button className={`puce petit ${modele === 'deg' ? 'actif' : ''}`} onClick={() => setModele('deg')}>Bayésien (RMSE {fr(D.metrics.deg.rmse, 2)})</button>
+        <div className="min-w-0">
+          <div className="mb-2 flex flex-wrap gap-2" role="group" aria-label="Modèle du nuage">
+            <Pastille actif={modele === 'lstm'} onClick={() => setModele('lstm')}>LSTM (RMSE {fr(D.metrics.lstm.rmse, 2)})</Pastille>
+            <Pastille actif={modele === 'deg'} onClick={() => setModele('deg')}>Bayésien (RMSE {fr(D.metrics.deg.rmse, 2)})</Pastille>
           </div>
-          <div className="graph">
+          <GraphiqueVisible label="RUL prédite contre RUL réelle" hauteur={276} hauteurMobile={260}>
             <ResponsiveContainer>
-              <ScatterChart margin={{ top: 8, right: 12, left: 0, bottom: 4 }}>
-                <CartesianGrid stroke="#eef0f3" />
-                <XAxis type="number" dataKey="vrai" name="RUL réelle" domain={[0, 200]} tick={police} label={{ value: 'RUL réelle', position: 'insideBottomRight', offset: -2, style: police }} />
-                <YAxis type="number" dataKey="pred" name="RUL prédite" domain={[0, 200]} tick={police} width={40} />
+              <ScatterChart margin={{ top: 10, right: 12, left: -8, bottom: 0 }}>
+                <CartesianGrid {...GRILLE} />
+                <XAxis {...AXE} type="number" dataKey="vrai" name="RUL réelle" domain={[0, 200]} label={{ value: 'RUL réelle', position: 'insideBottomRight', offset: -2, style: police }} />
+                <YAxis {...AXE} type="number" dataKey="pred" name="RUL prédite" domain={[0, 200]} width={40} />
                 <ZAxis range={[46, 46]} />
                 <ReferenceLine segment={[{ x: 0, y: 0 }, { x: 200, y: 200 }]} stroke={C.gris} strokeDasharray="4 4" />
                 <Tooltip cursor={false} content={({ active, payload }) => active && payload?.length ? (
-                  <div className="infobulle"><b>Moteur {payload[0].payload.unit}</b><div>RUL réelle : {payload[0].payload.vrai}</div><div>RUL prédite : {fr(payload[0].payload.pred, 0)}</div></div>) : null} />
-                <Scatter data={nuage} onClick={(p) => setM(String(p.unit))} cursor="pointer">
-                  {nuage.map((p) => <Cell key={p.unit} fill={String(p.unit) === m ? C.rouge : modele === 'lstm' ? C.vert : C.violet} fillOpacity={String(p.unit) === m ? 1 : 0.55} />)}
+                  <CadreBulle titre={`Moteur ${payload[0].payload.unit}`}>
+                    <div>RUL réelle : <b>{payload[0].payload.vrai}</b></div>
+                    <div>RUL prédite : <b>{fr(payload[0].payload.pred, 0)}</b></div>
+                  </CadreBulle>) : null} />
+                <Scatter data={nuage} onClick={(p) => setM(String(p.unit))} cursor="pointer" animationDuration={700}>
+                  {nuage.map((p) => {
+                    const choisi = String(p.unit) === m
+                    return <Cell key={p.unit} fill={choisi ? C.rouge : couleurModele} fillOpacity={choisi ? 1 : 0.45} stroke={choisi ? '#fff' : 'none'} strokeWidth={2} />
+                  })}
                 </Scatter>
               </ScatterChart>
             </ResponsiveContainer>
-          </div>
-          <p className="note">Au-dessus de la diagonale : le modèle prédit trop tard, ce qui est le plus dangereux. Le point rouge est le moteur choisi.</p>
+          </GraphiqueVisible>
         </div>
       </div>
-    </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <CarteStat petite survol={false} libelle="RUL réelle" valeur={ligne.true} dec={0} unite="cycles" />
+        <CarteStat petite survol={false} libelle="RUL prédite par le LSTM" valeur={ligne.lstm} dec={0} unite="cycles" />
+        <CarteStat petite survol={false} libelle="RUL prédite par le bayésien" valeur={ligne.deg} dec={0} unite="cycles" />
+      </div>
+      <p className="mt-3 mb-0 text-[15px] text-doux">{L.note}</p>
+    </CarteLabo>
   )
 }
