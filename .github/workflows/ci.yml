@@ -1,0 +1,32 @@
+# Intégration continue : à chaque push et pull request, installation, construction et tests
+name: Intégration continue
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  construire-et-tester:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Construction du site
+        run: npm run build
+      - name: Construction du fichier hors ligne
+        run: npm run build:hors-ligne
+      - name: Navigateur des tests
+        run: npx playwright install --with-deps chromium
+      - name: Tests
+        run: npm test
+      - name: Rapport des tests en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultats-des-tests
+          path: test-results/
+          retention-days: 7
