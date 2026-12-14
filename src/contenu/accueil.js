@@ -2,6 +2,7 @@ import CAS1 from '../donnees/cas1.json'
 import CAS2 from '../donnees/cas2.json'
 import { RESSOURCES } from './ressources.js'
 import { NB_MOTEURS } from './cas1.js'
+import { LIENS } from './liens.js'
 
 // Textes et chiffres de l'accueil.
 // Les chiffres sont lus dans les données des deux études ; ceux qui n'y figurent pas sont définis ici.
@@ -76,3 +77,11 @@ export const SOMMAIRE = [
   { numero: '02', href: '#cas1', titre: 'Étude de cas 1', phrase: 'Turboréacteurs NASA C-MAPSS : indices FMDS et maintenance prédictive. Réalisée par Eya et Selma.' },
   { numero: '03', href: '#cas2', titre: 'Étude de cas 2', phrase: 'Roulements FEMTO-ST / PRONOSTIA : étude comparative de pronostic. Réalisée par Rami, Farah et Selim.' },
 ]
+
+// Pied de page
+export const PIED = {
+  module: 'Portfolio numérique du module « Sûreté de fonctionnement et maintenance », GMAM 3, ENSIT, année 2026–2027.',
+  sections: [['#ressources', 'Ressources & Références'], ['#cas1', 'Étude de cas 1 · Turboréacteurs'], ['#cas2', 'Étude de cas 2 · Roulements']],
+  depots: [[LIENS.depotPortfolio, 'Ce portfolio'], [LIENS.depotCas1, 'Étude de cas 1 · Projet-SDF'], [LIENS.depotCas2, 'Étude de cas 2 · roulements']],
+  mention: 'Portfolio numérique · Sûreté de fonctionnement et maintenance · GMAM 3 · ENSIT · 2026–2027',
+}

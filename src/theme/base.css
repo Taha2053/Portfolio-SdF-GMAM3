@@ -1,0 +1,37 @@
+/* Styles de base des éléments HTML (la réinitialisation complète de Tailwind n'est pas chargée).
+   Police Times New Roman partout, graphiques compris ; défilement doux vers les ancres,
+   sous la barre de navigation fixe (64 px). */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--color-texte);
+    background: var(--color-fond);
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea, kbd, code, pre, samp { font-family: inherit; font-size: inherit; color: inherit; }
+  svg text, .recharts-wrapper, .recharts-tooltip-wrapper, .recharts-legend-wrapper { font-family: var(--font-sans) !important; }
+  a { color: var(--color-roi); text-underline-offset: 3px; }
+  h1, h2, h3, h4 { margin: 0; color: var(--color-nuit); line-height: 1.25; font-family: inherit; }
+  img { display: block; max-width: 100%; }
+  figure { margin: 0; }
+  table { border-collapse: collapse; }
+  :focus-visible { outline: 2px solid var(--color-roi); outline-offset: 2px; }
+  /* Le focus d'un panneau d'onglets reste invisible : il ne reçoit le focus que par programme */
+  [role="tabpanel"]:focus-visible { outline: none; }
+  .recharts-surface:focus { outline: none; }
+}
+
+@media (max-width: 640px) {
+  @layer base {
+    body { font-size: 17px; }
+  }
+}

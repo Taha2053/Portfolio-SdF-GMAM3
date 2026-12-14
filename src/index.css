@@ -1,16 +1,12 @@
 /* Point d'entrée des styles.
-   Ordre des couches : variables du thème, styles actuels du site (« ancien »), puis utilitaires Tailwind.
-   La réinitialisation de Tailwind (preflight) n'est pas chargée : le site garde son apparence actuelle. */
-@layer theme, base, ancien, components, utilities;
+   Ordre des couches : variables du thème, styles de base des éléments HTML, composants, puis utilitaires Tailwind.
+   La réinitialisation complète de Tailwind (preflight) n'est pas chargée : base.css la remplace. */
+@layer theme, base, components, utilities;
 
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
 /* Thème bleu : couleurs, rayons, ombres, police et dégradé d'accent */
 @import "./theme/theme.css";
-
-/* Styles actuels des sections, dans l'ordre de la cascade (remplacés au fil de la refonte) */
-@import "./theme/ancien/base.css" layer(ancien);
-@import "./theme/ancien/mise-en-page.css" layer(ancien);
-@import "./theme/ancien/composants.css" layer(ancien);
-@import "./theme/ancien/graphiques.css" layer(ancien);
+/* Éléments HTML : police, couleurs, défilement vers les ancres */
+@import "./theme/base.css";
