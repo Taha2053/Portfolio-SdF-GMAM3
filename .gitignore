@@ -4,3 +4,7 @@ node_modules/
 
 # Captures d’écran de vérification (gardées en local, pas dans le dépôt)
 captures/
+dist/
+build-hors-ligne/
+test-results/
+playwright-report/
